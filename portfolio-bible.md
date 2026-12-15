@@ -1,6 +1,8 @@
 # Paula Elffman — Portfolio OS · Design Bible
 
-*Última actualización: 18 de noviembre de 2026. **Nuevo case: SukuPay · New experience (Nueva XP).** `sukupay-newxp-case.html` es el caso 17. Va tercero en Selected work, después de belo y sukupay prototyper. Selected work queda con 4 casos grandes (2×2); vendor tool y sukupay home abren More work. Cuenta la nueva experiencia con antes y después: home de dos mercados animada, sender box, navegación, una banda con 20 pantallas, las pestañas y un antes/después con la pantalla de revisión en vivo. Tiene reglas de contenido propias: solo SukuPay, México fuera del copy, sin referidos y al frente la promesa de cada mercado (la tasa en Guatemala, "En segundos" en Colombia). Ver "SUKUPAY NEW EXPERIENCE CASE STUDY · Nueva XP".*
+*Última actualización: 15 de diciembre de 2026. **About: Toolkit con Claude primero y párrafo de conversational UX.** El Toolkit pasa a 9 herramientas, en este orden: Claude, Figma, Multica AI (nueva), Granola, Maze, Supertesting, Amplitude, Notion, Jira. La grilla pasa de 4 a 3 columnas (3×3). El tercer párrafo del About suma conversational UX y a Claude como thinking partner. Ver "About: Toolkit con Claude primero y conversational UX (15 de diciembre de 2026)" en AJUSTES RÁPIDOS POST-REVIEW.*
+
+*Última actualización previa: 18 de noviembre de 2026. **Nuevo case: SukuPay · New experience (Nueva XP).** `sukupay-newxp-case.html` es el caso 17. Va tercero en Selected work, después de belo y sukupay prototyper. Selected work queda con 4 casos grandes (2×2); vendor tool y sukupay home abren More work. Cuenta la nueva experiencia con antes y después: home de dos mercados animada, sender box, navegación, una banda con 20 pantallas, las pestañas y un antes/después con la pantalla de revisión en vivo. Tiene reglas de contenido propias: solo SukuPay, México fuera del copy, sin referidos y al frente la promesa de cada mercado (la tasa en Guatemala, "En segundos" en Colombia). Ver "SUKUPAY NEW EXPERIENCE CASE STUDY · Nueva XP".*
 
 *Última actualización previa: 29 de octubre de 2026 — **Nuevo case: belo · Rumbo (agentic banking).** `belo-case.html` es el caso 16. Va tercero en la home, entre sukupay prototyper y sukupay home. Tiene el prototipo navegable arriba de todo, secciones de pantallas reales, cover de card nuevo y su propio cierre "Next case" y dock. Se arregló el final del case, que había quedado roto (dock sin estilos, sin footer ni "Next case"). Ver "BELO CASE STUDY · Rumbo".*
 
@@ -3601,6 +3603,60 @@ Los 13 pills (`.dv-pills`) se reemplazaron por cuatro fortalezas. Cada una es un
   4. Integrated AI into the design workflow (research synthesis, prototyping, copy exploration) with human judgment as the final filter.
 - Misma tipografía que `.dv-desc`; cada ítem lleva un punto de 6px en `var(--accent)`, 10px entre ítems y 24px antes de los datos (Web3 / Remittances / USDC), que no cambiaron.
 - Los otros trabajos siguen con párrafo.
+
+### About: Toolkit con Claude primero y conversational UX (15 de diciembre de 2026)
+
+*Pedido por Paula. El About pone a la AI adelante: Claude abre el Toolkit y el texto de presentación nombra el trabajo de conversational UX. Toca `index.html` y suma `assets/tools/multica.png`.*
+
+**1. Texto de presentación (`.dv-story`), tercer párrafo**
+
+| | Texto |
+| --- | --- |
+| Antes | "Most of the work happens before Figma: reading the funnel, listening to users and support, and mapping every state before drawing a screen." |
+| Ahora | "Most of the work happens **before Figma**: reading the funnel, listening to users and support, and mapping every state before drawing a screen. Lately that includes **conversational UX**: designing how people talk to AI, from the first prompt to the edge cases, with **Claude** as my thinking partner." |
+
+- El texto es de Paula. Van en negrita (`<b>`) "before Figma", "conversational UX" y "Claude", igual que los nombres y datos de los otros dos párrafos.
+- Los dos primeros párrafos y el statement grande no cambiaron.
+
+**2. Toolkit (`.tk-grid`)**
+
+Orden nuevo, de 8 a 9 herramientas:
+
+| # | Herramienta | Uso (`.tk-use` / `title`) | Ícono |
+| --- | --- | --- | --- |
+| 1 | Claude | AI thinking partner *(antes "AI across the workflow")* | `claude.svg` |
+| 2 | Figma | Design & prototyping | `figma.svg` |
+| 3 | **Multica AI** *(nueva)* | AI agent orchestration | `multica.png` |
+| 4 | Granola | Interview & meeting notes | `granola.svg` |
+| 5 | Maze | Usability testing | `maze.svg` |
+| 6 | Supertesting | User testing | monograma "S" (`.tk-mono`) |
+| 7 | Amplitude | Product analytics | `amplitude.svg` |
+| 8 | Notion | Docs & specs | `notion.svg` |
+| 9 | Jira | Delivery tracking | `jira.svg` |
+
+- **Antes:** Figma, Claude, Maze, Supertesting, Granola, Amplitude, Notion, Jira.
+- **Criterio del orden:** primero las herramientas de AI y diseño (Claude, Figma, Multica, Granola), después research y testing (Maze, Supertesting), después datos y gestión (Amplitude, Notion, Jira).
+- **Logo de Multica:** sale de la imagen que pasó Paula (asterisco de ocho brazos). Es el único PNG del Toolkit: 112×112, negro sobre fondo transparente, para que funcione igual que los SVG: `filter:invert(1)` en modo oscuro y el verde de `#tkTint` en hover, que tiñe según la forma (alpha) del ícono. Si se consigue el SVG oficial, reemplazarlo por `assets/tools/multica.svg` y cambiar el `src`.
+
+**3. Grilla del Toolkit: 3×3**
+
+Con 9 herramientas, la grilla de 4 columnas dejaba una sola en la última fila. Se cambió:
+
+| Ancho | Antes | Ahora |
+| --- | --- | --- |
+| Desktop (> 1100px) | 4 columnas | **3 columnas** (3×3) |
+| 961–1100px | 8 en una fila | **9 en una fila** |
+| 769–960px | 8 en una fila | **3 columnas** (9 en fila no entra) |
+| ≤ 768px | 4 columnas, `max-width:22rem` | **3 columnas**, `max-width:17rem` |
+
+- Revisado en 1440px (claro y oscuro), 1000px y 390px.
+
+**Reglas que quedan**
+
+- Claude va siempre primero en el Toolkit.
+- La cantidad de herramientas tiene que dar filas completas en la grilla. Si se agrega o se quita una, revisar las columnas de los cuatro anchos.
+- Un ícono nuevo va negro sobre fondo transparente (SVG, o PNG con alpha) en `assets/tools/`. Si no hay logo, se usa monograma (`.tk-mono`), como Supertesting.
+- Sigue vigente la regla del 8 de octubre: el About no habla de cómo se armó el portfolio. "Claude as my thinking partner" habla del trabajo de producto de Paula, no de este sitio.
 
 ### Imágenes de link preview: prefijo `og-`
 

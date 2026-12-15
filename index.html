@@ -2462,7 +2462,7 @@ body.light-mode .dv-timeline { --tl-zebra:#F7F7F8; --tl-hover:#F0F0F3; --tl-num:
 .tk, .hs-grid { --tk-shadow:0 0 0 1px rgba(255,255,255,.04), 0 10px 22px -10px rgba(0,0,0,.55); --tk-shadow-up:0 0 0 1px rgba(255,255,255,.08), 0 16px 28px -10px rgba(0,0,0,.6); }
 body.light-mode .tk, body.light-mode .hs-grid { --tk-shadow:0 1px 2px rgba(20,20,35,.04), 0 8px 18px -8px rgba(20,20,35,.14); --tk-shadow-up:0 2px 4px rgba(20,20,35,.05), 0 14px 26px -10px rgba(20,20,35,.2); }
 .tk-label { font-family:'Geist',sans-serif; font-size:.9375rem; font-weight:500; color:var(--ash); margin-bottom:1.25rem; }
-.tk-grid { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,4.75rem); gap:1.25rem .875rem; }
+.tk-grid { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,4.75rem); gap:1.25rem .875rem; }
 .tk-item { position:relative; display:flex; flex-direction:column; align-items:center; gap:.5rem; }
 .tk-tile { width:4.5rem; height:4.5rem; display:flex; align-items:center; justify-content:center; border-radius:18px; background:var(--surface); border:1px solid var(--line-md); box-shadow:var(--tk-shadow); transition:transform .35s var(--ease), box-shadow .35s var(--ease); }
 .tk-item:hover .tk-tile { transform:translateY(-3px); box-shadow:var(--tk-shadow-up); }
@@ -2481,9 +2481,10 @@ body.light-mode .tk-logo { filter:none; }
 .tk-use { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 @media(max-width:1100px){
   .dv-about { grid-template-columns:minmax(0,1fr); }
-  .tk-grid { grid-template-columns:repeat(8,4.75rem); }
+  .tk-grid { grid-template-columns:repeat(9,4.75rem); }
 }
-@media(max-width:768px){ .tk-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.25rem .5rem; max-width:22rem; } }
+@media(max-width:960px){ .tk-grid { grid-template-columns:repeat(3,4.75rem); } }
+@media(max-width:768px){ .tk-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem .5rem; max-width:17rem; } }
 @media(prefers-reduced-motion:reduce){ .tk-tile, .dv-job, .dv-fact b, .dv-company { transition:none; } .tk-item:hover .tk-tile { transform:none; } }
 
 /* ── AI in my workflow ── */
@@ -3631,17 +3632,18 @@ body.light-mode .work{ --wc-muted:#5E5E6C; }
     <div class="dv-story">
       <p>For <b>10 years</b> I've designed products people use every day: booking a table, ordering food, getting a ride, sending money home.</p>
       <p>Seven of those years were at <b>Restorando and TheFork</b>, through the 2019 acquisition by TripAdvisor. Since then I've worked on ride-hailing and food delivery in Paraguay with <b>itti</b>, and now on remittances at <b>SukuPay</b>.</p>
-      <p>Most of the work happens <b>before Figma</b>: reading the funnel, listening to users and support, and mapping every state before drawing a screen.</p>
+      <p>Most of the work happens <b>before Figma</b>: reading the funnel, listening to users and support, and mapping every state before drawing a screen. Lately that includes <b>conversational UX</b>: designing how people talk to AI, from the first prompt to the edge cases, with <b>Claude</b> as my thinking partner.</p>
     </div>
     <div class="tk">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="tkTint" color-interpolation-filters="sRGB"><feFlood/><feComposite in2="SourceAlpha" operator="in"/></filter></svg>
       <div class="tk-label">Toolkit</div>
       <ul class="tk-grid">
+        <li class="tk-item" title="Claude: AI thinking partner"><span class="tk-tile"><img class="tk-logo" src="assets/tools/claude.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span class="tk-name">Claude</span><span class="tk-use">AI thinking partner</span></li>
         <li class="tk-item" title="Figma: Design &amp; prototyping"><span class="tk-tile"><img class="tk-logo" src="assets/tools/figma.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span class="tk-name">Figma</span><span class="tk-use">Design &amp; prototyping</span></li>
-        <li class="tk-item" title="Claude: AI across the workflow"><span class="tk-tile"><img class="tk-logo" src="assets/tools/claude.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span class="tk-name">Claude</span><span class="tk-use">AI across the workflow</span></li>
+        <li class="tk-item" title="Multica AI: AI agent orchestration"><span class="tk-tile"><img class="tk-logo" src="assets/tools/multica.png" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span class="tk-name">Multica AI</span><span class="tk-use">AI agent orchestration</span></li>
+        <li class="tk-item" title="Granola: Interview &amp; meeting notes"><span class="tk-tile"><img class="tk-logo" src="assets/tools/granola.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span class="tk-name">Granola</span><span class="tk-use">Interview &amp; meeting notes</span></li>
         <li class="tk-item" title="Maze: Usability testing"><span class="tk-tile"><img class="tk-logo" src="assets/tools/maze.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span class="tk-name">Maze</span><span class="tk-use">Usability testing</span></li>
         <li class="tk-item" title="Supertesting: User testing"><span class="tk-tile"><span class="tk-mono" aria-hidden="true">S</span></span><span class="tk-name">Supertesting</span><span class="tk-use">User testing</span></li>
-        <li class="tk-item" title="Granola: Interview &amp; meeting notes"><span class="tk-tile"><img class="tk-logo" src="assets/tools/granola.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span class="tk-name">Granola</span><span class="tk-use">Interview &amp; meeting notes</span></li>
         <li class="tk-item" title="Amplitude: Product analytics"><span class="tk-tile"><img class="tk-logo" src="assets/tools/amplitude.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span class="tk-name">Amplitude</span><span class="tk-use">Product analytics</span></li>
         <li class="tk-item" title="Notion: Docs &amp; specs"><span class="tk-tile"><img class="tk-logo" src="assets/tools/notion.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span class="tk-name">Notion</span><span class="tk-use">Docs &amp; specs</span></li>
         <li class="tk-item" title="Jira: Delivery tracking"><span class="tk-tile"><img class="tk-logo" src="assets/tools/jira.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span class="tk-name">Jira</span><span class="tk-use">Delivery tracking</span></li>
