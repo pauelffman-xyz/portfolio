@@ -315,6 +315,10 @@ html.nav-top .back-nav{background-color:transparent !important;background-image:
 .back-nav{--nav-ink:var(--red);}
 html body .back-nav .back-nav-title,html body .back-nav .back-nav-right,html body .back-nav .back-nav-r,html body .back-nav .nav-title,html body .back-nav .nav-right,html body.dark-mode .back-nav .back-btn{color:var(--nav-ink);}
 </style>
+<!-- DOCK CLEARANCE: room under the footer so the floating dock never covers its text. Same block in every case. -->
+<style id="dock-clear">
+.footer{padding-bottom:7rem;}
+</style>
 </head>
 <body>
 
@@ -586,6 +590,155 @@ html body .back-nav .back-nav-title,html body .back-nav .back-nav-right,html bod
   <div class="footer-l">Paula Elffman · Product Designer</div>
   <div class="footer-r">Elektra × SukuPay · 2026</div>
 </div>
+
+<!-- Portfolio Navigation Dock (no theme toggle: this case has no dark mode) -->
+<style id="portfolio-dock-css">
+/* DOCK: the tab bar of index.html (Dec 2026). Same block in every case.
+   Colours are fixed to the home palette on purpose: each case redefines --paper, --ash and --accent.
+   Home is the open tab because the cases live under Home. */
+#portfolio-dock{
+  --tb-surface:#FFFFFF;--tb-ink:#1A1A22;--tb-ink-2:#6B6B7A;--tb-active:#1A1A22;--tb-on-active:#FFFFFF;--tb-sep:rgba(26,26,34,.13);
+  position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);z-index:9700;
+  display:flex;align-items:center;width:max-content;
+  height:54px;border-radius:27px;padding-right:0;background:var(--tb-surface);
+  box-shadow:0 0 0 1px rgba(26,26,34,.07),0 1px 1px rgba(0,0,0,.04),0 6px 16px -6px rgba(0,0,0,.1),0 22px 44px -24px rgba(0,0,0,.16);
+}
+body.dark-mode #portfolio-dock{
+  --tb-surface:#2C2C36;--tb-ink:#F4F4F6;--tb-ink-2:#7A7A90;--tb-active:#22F0A4;--tb-on-active:#24242C;--tb-sep:rgba(244,244,246,.13);
+  box-shadow:0 0 0 1px rgba(244,244,246,.13),0 6px 16px -6px rgba(0,0,0,.3),0 22px 44px -24px rgba(0,0,0,.4);
+}
+#portfolio-dock .tb-tabs{position:relative;height:54px;width:152px;}
+#portfolio-dock .dock-pill{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:22px;background:var(--tb-active);pointer-events:none;}
+#portfolio-dock .dock-btn{
+  position:absolute;left:0;top:0;z-index:1;display:block;width:44px;height:44px;overflow:hidden;
+  border-radius:22px;color:var(--tb-ink-2);text-decoration:none;
+  transition:color .22s ease;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;
+}
+#portfolio-dock .dock-btn.active{color:var(--tb-on-active);}
+@media(hover:hover){#portfolio-dock .dock-btn:not(.active):hover{color:var(--tb-ink);}}
+#portfolio-dock a:focus-visible,#portfolio-dock button:focus-visible{outline:2px solid var(--tb-ink);outline-offset:-2px;}
+#portfolio-dock .dock-btn.active:focus-visible{outline-color:var(--tb-on-active);outline-offset:-4px;}
+#portfolio-dock .tb-face{position:absolute;left:13px;top:0;height:44px;display:flex;align-items:center;gap:7.92px;white-space:nowrap;pointer-events:none;}
+#portfolio-dock .tb-icon{flex:none;display:inline-flex;width:18px;height:18px;}
+#portfolio-dock .tb-icon svg{width:100%;height:100%;overflow:visible;}
+#portfolio-dock .dock-btn.active .tb-icon[data-motion="hop"] svg{animation:tb-hop .62s cubic-bezier(.3,.7,.3,1);}
+#portfolio-dock .dock-btn.active .tb-icon[data-motion="pop"] svg{animation:tb-pop .62s cubic-bezier(.3,.7,.3,1);}
+@keyframes tb-hop{30%{transform:translateY(-3.5px) scale(1.06);}62%{transform:translateY(.8px) scale(.98);}84%{transform:translateY(-.3px);}}
+@keyframes tb-pop{30%{transform:scale(.8);}64%{transform:scale(1.1);}86%{transform:scale(.98);}}
+#portfolio-dock .tb-label{
+  font-family:'Muli',sans-serif;font-size:14px;font-weight:700;line-height:normal;letter-spacing:normal;
+  opacity:0;filter:blur(5px);transform:translateX(-4px);
+  transition:opacity .1s ease,filter .12s ease,transform .14s ease-in;
+}
+#portfolio-dock .dock-btn.active .tb-label{
+  opacity:1;filter:none;transform:none;
+  transition:opacity .2s ease .09s,filter .22s ease .09s,transform .46s cubic-bezier(.3,1.3,.5,1) .09s;
+}
+#portfolio-dock .dock-sep{width:1px;height:20px;background:var(--tb-sep);margin:0 5px 0 0;}
+#portfolio-dock .theme-toggle{
+  display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;
+  background:transparent;color:var(--tb-ink-2);cursor:pointer;transition:color .22s ease;
+}
+#portfolio-dock .theme-toggle:hover{color:var(--tb-ink);}
+#portfolio-dock .theme-toggle svg{width:18px;height:18px;}
+/* same as the home: moon in light mode, sun in dark mode */
+#portfolio-dock .icon-sun,body.dark-mode #portfolio-dock .icon-moon{display:none;}
+body.dark-mode #portfolio-dock .icon-sun{display:inline;}
+@media(prefers-reduced-motion:reduce){
+  #portfolio-dock .dock-btn,#portfolio-dock .tb-label{transition:none !important;}
+  #portfolio-dock .tb-label{filter:none;}
+  #portfolio-dock .tb-icon svg{animation:none !important;}
+}
+</style>
+<nav id="portfolio-dock" aria-label="Main navigation">
+  <div class="tb-tabs">
+    <div class="dock-pill" aria-hidden="true"></div>
+    <a class="dock-btn active" href="index.html" aria-label="Home" title="Home"><span class="tb-face"><span class="tb-icon" data-motion="hop" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg></span><span class="tb-label">Home</span></span></a>
+    <a class="dock-btn" href="index.html#about" aria-label="About Me" title="About Me"><span class="tb-face"><span class="tb-icon" data-motion="pop" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span><span class="tb-label">About Me</span></span></a>
+  </div>
+</nav>
+<script id="portfolio-dock-js">
+/* DOCK: springs of the home tab bar (moveDockPill in index.html). In a case the tabs are links:
+   the pill stretches to the tab you press and then the page opens. */
+(function(){
+  var dock=document.getElementById('portfolio-dock'); if(!dock) return;
+  var tray=dock.querySelector('.tb-tabs'), pill=dock.querySelector('.dock-pill');
+  var tabs=Array.prototype.slice.call(dock.querySelectorAll('.dock-btn'));
+  var H=44, PAD=5, GAP=3, TRAIL_DELAY=62, LEAVE=340;
+  var GROW={k:240,c:20}, SHRINK={k:260,c:24}, LEAD={k:260,c:24}, TRAIL={k:250,c:20}, PRESS={k:520,c:18};
+  var S=null, frame=0, leaving=false;
+  function still(){ return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function spring(v,feel){ return {value:v, velocity:0, target:v, feel:feel, next:null}; }
+  function advance(s,now,dt){
+    if(s.next && now>=s.next.at){ s.target=s.next.target; s.next=null; }
+    for(var t=0;t<dt;t+=1/240){
+      var step=Math.min(1/240,dt-t);
+      s.velocity+=(s.feel.k*(s.target-s.value)-s.feel.c*s.velocity)*step;
+      s.value+=s.velocity*step;
+    }
+    if(Math.abs(s.target-s.value)<0.01 && Math.abs(s.velocity)<0.01){ s.value=s.target; s.velocity=0; }
+    return !!s.next || s.value!==s.target;
+  }
+  function paint(){
+    tabs.forEach(function(b,i){
+      b.style.transform='translate3d('+S.xs[i].value+'px,'+PAD+'px,0) scale('+S.press[i].value+')';
+      b.style.width=S.widths[i].value+'px';
+    });
+    tray.style.width=S.tray.value+'px';
+    pill.style.transform='translate3d('+S.left.value+'px,'+PAD+'px,0)';
+    pill.style.width=Math.max(0,S.right.value-S.left.value)+'px';
+  }
+  function run(){
+    cancelAnimationFrame(frame);
+    var last=performance.now();
+    function tick(now){
+      var dt=Math.max(0,Math.min(now-last,64))/1000; last=now;
+      var moving=false;
+      S.xs.concat(S.widths,S.press,[S.tray,S.left,S.right]).forEach(function(s){ moving=advance(s,now,dt)||moving; });
+      paint();
+      if(moving) frame=requestAnimationFrame(tick);
+    }
+    frame=requestAnimationFrame(tick);
+  }
+  function move(index,jump){
+    tabs.forEach(function(b,i){ b.classList.toggle('active',i===index); });
+    var widths=tabs.map(function(b,i){ return i===index ? 38.92+b.querySelector('.tb-label').offsetWidth+21 : H; });
+    var x=PAD, xs=widths.map(function(w){ var at=x; x+=w+GAP; return at; });
+    var total=x-GAP+PAD, left=xs[index], right=left+widths[index];
+    if(!S||jump||still()){
+      cancelAnimationFrame(frame);
+      S={xs:xs.map(function(v){return spring(v,GROW);}), widths:widths.map(function(v){return spring(v,GROW);}),
+         press:tabs.map(function(){return spring(1,PRESS);}), tray:spring(total,GROW),
+         left:spring(left,LEAD), right:spring(right,LEAD)};
+      paint(); return;
+    }
+    var forward=left>S.left.target;
+    widths.forEach(function(w,i){ S.widths[i].feel=i===index?GROW:SHRINK; S.widths[i].target=w; S.xs[i].target=xs[i]; });
+    S.tray.target=total;
+    var lead=forward?S.right:S.left, trail=forward?S.left:S.right;
+    lead.feel=LEAD; lead.next=null; lead.target=forward?right:left;
+    trail.feel=TRAIL; trail.next={target:forward?left:right, at:performance.now()+TRAIL_DELAY};
+    run();
+  }
+  tabs.forEach(function(b,i){
+    function press(scale){ if(still()) return; S.press[i].target=scale; run(); }
+    b.addEventListener('pointerdown',function(){ press(1.13); });
+    ['pointerup','pointercancel','pointerleave'].forEach(function(n){ b.addEventListener(n,function(){ press(1); }); });
+    b.addEventListener('click',function(e){
+      /* new tab, new window, middle click: leave it to the browser */
+      if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+      if(leaving){ e.preventDefault(); return; }
+      if(b.classList.contains('active')||still()) return;
+      e.preventDefault(); leaving=true; move(i);
+      setTimeout(function(){ window.location.href=b.href; },LEAVE);
+    });
+  });
+  move(0,true);
+  if(document.fonts) document.fonts.ready.then(function(){ if(!leaving) move(0,true); });
+  /* back from the home (page restored from cache): Home is the open tab again */
+  window.addEventListener('pageshow',function(e){ if(e.persisted){ leaving=false; move(0,true); } });
+})();
+</script>
 
 </body>
 </html>
