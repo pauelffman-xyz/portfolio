@@ -1,6 +1,8 @@
 # Paula Elffman — Portfolio OS · Design Bible
 
-*Última actualización: 15 de diciembre de 2026. **About: Toolkit con Claude primero y párrafo de conversational UX.** El Toolkit pasa a 9 herramientas, en este orden: Claude, Figma, Multica AI (nueva), Granola, Maze, Supertesting, Amplitude, Notion, Jira. La grilla pasa de 4 a 3 columnas (3×3). El tercer párrafo del About suma conversational UX y a Claude como thinking partner. Ver "About: Toolkit con Claude primero y conversational UX (15 de diciembre de 2026)" en AJUSTES RÁPIDOS POST-REVIEW.*
+*Última actualización: 24 de diciembre de 2026. **Home: franja "Where I've designed" y dock nuevo.** En `index.html`, el marquee de industrias se reemplazó por una franja fija con las empresas, y el dock pasó a ser un tab bar con íconos y píldora elástica, portado de uilibrary.dev. Los docks de los cases todavía son los anteriores. Ver "Franja Where I've designed y dock tab bar (24 de diciembre de 2026)".*
+
+*Última actualización previa: 15 de diciembre de 2026. **About: Toolkit con Claude primero y párrafo de conversational UX.** El Toolkit pasa a 9 herramientas, en este orden: Claude, Figma, Multica AI (nueva), Granola, Maze, Supertesting, Amplitude, Notion, Jira. La grilla pasa de 4 a 3 columnas (3×3). El tercer párrafo del About suma conversational UX y a Claude como thinking partner. Ver "About: Toolkit con Claude primero y conversational UX (15 de diciembre de 2026)" en AJUSTES RÁPIDOS POST-REVIEW.*
 
 *Última actualización previa: 18 de noviembre de 2026. **Nuevo case: SukuPay · New experience (Nueva XP).** `sukupay-newxp-case.html` es el caso 17. Va tercero en Selected work, después de belo y sukupay prototyper. Selected work queda con 4 casos grandes (2×2); vendor tool y sukupay home abren More work. Cuenta la nueva experiencia con antes y después: home de dos mercados animada, sender box, navegación, una banda con 20 pantallas, las pestañas y un antes/después con la pantalla de revisión en vivo. Tiene reglas de contenido propias: solo SukuPay, México fuera del copy, sin referidos y al frente la promesa de cada mercado (la tasa en Guatemala, "En segundos" en Colombia). Ver "SUKUPAY NEW EXPERIENCE CASE STUDY · Nueva XP".*
 
@@ -291,12 +293,12 @@ Body
 ├── #projects-view      Vista activa por defecto (.view.active)
 │   ├── .hello-hero     Sección "Hi, I'm Pau." + roles + subtítulo
 │   ├── .project-carousel  Carousel horizontal infinito de imágenes de proyectos
-│   ├── .projects-header  Marquee + filtros (ya no es sticky)
+│   ├── .projects-header  Franja "Where I've designed" (.ph-work)
 │   └── .gallery        Grid de tiles
 ├── #dashboard-view     Vista de about/experiencia (.view)
 ├── #case-panel         Panel overlay para cases (display:none / .open)
 ├── Templates           <template id="tpl-*"> para cases overlay
-└── #dock               Navegación bottom (Home / About Me / LinkedIn / Light-Dark toggle)
+└── #dock               Tab bar bottom (Home / About Me / Light-Dark toggle)
 
 ```
 
@@ -324,7 +326,7 @@ Sección dentro de `#projects-view`, **antes** del `.project-carousel`. Tres lí
 
 ### Carousel horizontal de proyectos (`.project-carousel`)
 
-Sección dentro de `#projects-view`, **entre** el `.hello-hero` y el `.projects-header` (marquee + filtros). Inspirado en el scroll horizontal de sriramph.com.
+Sección dentro de `#projects-view`, **entre** el `.hello-hero` y el `.projects-header` (franja `.ph-work`). Inspirado en el scroll horizontal de sriramph.com.
 
 **Estructura HTML:**
 
@@ -423,14 +425,14 @@ Las 10 `.carousel-card` (5 imágenes × 2 copias del loop) ahora son clickeables
 
 ### Dock unificado (bottom)
 
-El dock bottom (`bottom:2rem`) es ahora el único elemento de navegación fijo. Contiene:
+El dock bottom (`bottom:2rem`) es el único elemento de navegación fijo. Desde el 24 de diciembre de 2026, en `index.html` es un tab bar (ver "Franja Where I've designed y dock tab bar"). Contiene:
 
-- **Home** / **About Me** — botones de vista con pill animada.
-- **Separador** (`<div class="dock-sep">`) — línea vertical de 1px.
-- ~~**LinkedIn**~~ — *eliminado del dock en Octubre 2026 (index y cases). Vive en el About: `.dv-linkedin`.*
-- **Theme toggle** — botón sol/luna para alternar light/dark.
+- **Home** / **About Me**: pestañas con ícono. La activa se abre y muestra el nombre sobre la píldora.
+- **Separador** (`.dock-sep`): línea vertical de 1px.
+- **Theme toggle**: botón sol/luna. No es una sección, por eso queda fuera de las pestañas.
+- LinkedIn se sacó del dock en octubre 2026 (index y cases). Vive en el About: `.dv-linkedin`.
 
-**Regla para el futuro:** para agregar un link nuevo (Resume, Dribbble, email), agregarlo como `<a class="dock-link">` después del separador y antes del theme toggle.
+**Regla para el futuro:** una sección nueva va como otro `.dock-btn` dentro de `.tb-tabs`, con `data-view`, ícono de línea 24×24 y `.tb-label`. Con más de cinco secciones, este patrón ya no sirve. Un link externo va después del separador, antes del theme toggle.
 
 ### Dock visible en Case Studies
 
@@ -470,7 +472,7 @@ Los cases son archivos HTML independientes (`memorable-case.html`, `monchis-case
 - `toggleTheme()` en JS hace `body.classList.toggle('light-mode')` y guarda en `localStorage('pe-theme')`.
 - Al cargar, se lee `localStorage` y se aplica si corresponde.
 - El botón usa dos SVGs (sol y luna), uno visible en cada modo via CSS (`body.light-mode .icon-sun { display:none }` etc.).
-- El dock también tiene un override para `body.light-mode` (background y border ajustados).
+- El dock también tiene un override para `body.light-mode` (en `index.html`, con los tokens `--tb-surface` y `--tb-active`).
 
 **Regla para el futuro:** cualquier elemento nuevo que use `var(--void)`, `var(--paper)`, `var(--ghost)`, `var(--ash)`, `var(--line)` o `var(--line-md)` se adapta automáticamente al light mode sin CSS adicional. Si un componente necesita un color **fijo** que no cambie con el tema, usar el hex directo, no el custom property.
 
@@ -573,6 +575,8 @@ Los cases son archivos HTML independientes (`memorable-case.html`, `monchis-case
 ---
 
 ### Legibilidad — `.tile-category` y `.ph-mitem` (marquee)
+
+> ⚠️ **24 de diciembre de 2026:** el marquee ya no existe. Lo de `.ph-mitem`, `.ph-marquee` y el pisado de `#section-label` sobre el primer ítem queda como historial.
 
 *Julio 2026 — ✅ APROBADO, no tocar sin pedido explícito*
 
@@ -2477,6 +2481,8 @@ Paula subió el repo real de la landing de hugo (Next.js 15 + React 19 + Tailwin
 
 ### Dock — rediseño de visibilidad
 
+> ⚠️ **24 de diciembre de 2026:** reemplazado en `index.html` por el tab bar. Sigue valiendo para los docks de los cases hasta que se actualicen.
+
 *Agosto 2026 — ✅ APROBADO*
 
 **Dark mode:** textos en `var(--accent)`, activo `font-weight: 700` + `opacity: 1`, inactivos `500` + `opacity: .7`. **Light mode:** fondo `rgba(255,255,255,0.9)` con sombra, textos en `var(--paper)`, activo bold + opacity 1, inactivos medium + `.45`.
@@ -2509,8 +2515,10 @@ Se eliminó la barra de filtros. JS y CSS quedan como código muerto — candida
 - [ ] Crear una posición de grid propia para `.tile-vendor` (hoy cae al tamaño default de `.tile`, no tiene regla en el grid) — ver tabla de tiles en PROJECTS VIEW
 - [ ] Agregar tile para Vendor Tool (`data-case="vendor"`) al gallery
 - [ ] Borrar `<template id="tpl-smart">` y `<template id="tpl-suku">` huérfanos del portfolio
-- [ ] Resolver overlap de `#section-label` (vertical, fixed top:50%) con contenido que cae a media pantalla — hoy pisa el marquee en algunos scrolls
-- [ ] Limpieza general de reglas CSS duplicadas (`.ph-title`, `.tile-category`, `.ph-marquee`/`.ph-mitem` tienen versiones viejas sin usar dando vueltas en el archivo)
+- [ ] Resolver overlap de `#section-label` (vertical, fixed top:50%) con contenido que cae a media pantalla — revisar contra la franja `.ph-work`, que ocupa el lugar del marquee
+- [ ] Limpieza general de reglas CSS duplicadas (`.ph-title` y `.tile-category` tienen versiones viejas sin usar dando vueltas en el archivo)
+- [ ] Llevar el tab bar a los docks de los cases (`#portfolio-dock`)
+- [ ] Revisar en el navegador el nombre oculto de la pestaña inactiva: en la Home, "About Me" se ve solo como ícono
 - [ ] AutoCloud, TheFork como case studies nuevos (con Wipe Transition desde el vamos)
 - [ ] hugo: si aparece la imagen del splash (fondo azul, logo blanco) que se subió al principio de la sesión, sumarla al cierre junto a la del WhatsApp con frame
 - [ ] hugo: revisar peso de `hugo-case-images.js` (~375KB) si se agregan más screenshots reales
@@ -3724,3 +3732,28 @@ En Experience decía incubadora "La Nube". Es **La Nave Madrid** (programa de ac
 ---
 
 *Este documento es la fuente de verdad del portfolio. Cualquier cambio aprobado debe reflejarse aquí.*
+
+---
+
+## Franja Where I've designed y dock tab bar (24 de diciembre de 2026)
+
+*✅ Aplicado en `index.html`, a pedido de Paula*
+
+### Franja `.ph-work` (reemplaza el marquee)
+
+- **Problema:** el marquee de industrias dejaba un hueco a la derecha en pantallas anchas, se movía sin pausa e ignoraba `prefers-reduced-motion`.
+- **Solución:** franja fija, sin movimiento, con la etiqueta "Where I've designed" y SukuPay, itti, Beyond Art Group, TheFork · TripAdvisor y Restorando (mismo orden que Experience).
+- **Regla:** donde se presente la etapa Restorando / TheFork, va la adquisición: "Acquired by TheFork · TripAdvisor (2019)".
+- **Mobile:** etiqueta arriba y nombres centrados en varias líneas.
+- Se borraron las dos definiciones de CSS del marquee y el `@keyframes mFlow`.
+
+### Dock tab bar
+
+- **Origen:** componente Tab bar de uilibrary.dev (React), portado a CSS y JS sin dependencias. No se instala nada.
+- **Medidas:** bandeja de 54px con radio 27px; pestañas de 44px; la abierta crece según el ancho de su nombre.
+- **Movimiento:** springs en JS. La píldora se estira: el borde de adelante sale primero y el de atrás 62ms después. El ícono se anima al abrirse (Home: `hop`, About Me: `pop`) y el nombre entra desde un desenfoque. Al apretar, la pestaña crece a 1.13.
+- **Color:** píldora oscura (`--paper`) en modo claro, verde (`--accent`) en modo oscuro.
+- **Accesibilidad:** son botones de navegación con `aria-current="page"` y `aria-label`; no se usa el patrón de tabs con flechas del original. Con `prefers-reduced-motion` el cambio es inmediato.
+- **JS:** `moveDockPill()` conserva el nombre y ahora reapunta los springs a la `.dock-btn.active`. `switchView()` no cambió.
+- **Probado:** 1440px y 390px, clics, cambio de tema y `index.html#about`. La prueba no cargó las imágenes ni las fuentes de Google.
+

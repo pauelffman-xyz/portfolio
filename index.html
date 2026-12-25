@@ -94,136 +94,72 @@ body{
   flex-direction:column;
 }
 
-/* ===== FLOATING DOCK ===== */
+/* ===== FLOATING DOCK =====
+   Dec 2026: Tab bar from uilibrary.dev ported to plain CSS/JS. Closed tabs show the icon,
+   the open one grows to show its label and the pill stretches from tab to tab. */
 #dock{
-  position:fixed;
-  bottom:2rem;
-  left:50%;
-  transform:translateX(-50%);
-  z-index:9700;
-  display:flex;
-  align-items:center;
-  gap:0;
-  background:rgba(26,25,22,0.7);
-  backdrop-filter:blur(20px);
-  -webkit-backdrop-filter:blur(20px);
-  border:1px solid var(--line);
-  border-radius:100px;
-  padding:.375rem;   /* same gap on all four sides of the active pill */
+  --tb-surface:var(--ghost);
+  --tb-ink:var(--paper);
+  --tb-ink-2:var(--ash);
+  --tb-active:var(--accent);
+  --tb-on-active:var(--void);
+  position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);z-index:9700;
+  display:flex;align-items:center;
+  height:54px;border-radius:27px;padding-right:5px;
+  background:var(--tb-surface);
+  box-shadow:0 0 0 1px var(--line-md), 0 6px 16px -6px rgba(0,0,0,.3), 0 22px 44px -24px rgba(0,0,0,.4);
 }
-body.light-mode #dock {
-  background:rgba(255,255,255,0.9);
-  border-color:rgba(26,26,34,0.08);
-  box-shadow:0 2px 20px rgba(0,0,0,.08);
+body.light-mode #dock{
+  --tb-surface:var(--surface);
+  --tb-active:var(--paper);
+  box-shadow:0 0 0 1px var(--line), 0 1px 1px rgba(0,0,0,.04), 0 6px 16px -6px rgba(0,0,0,.1), 0 22px 44px -24px rgba(0,0,0,.16);
 }
-body.light-mode .dock-btn {
-  color:var(--paper);
-  opacity:.45;
-}
-body.light-mode .dock-btn.active {
-  color:var(--paper);
-  opacity:1;
-}
-body.light-mode .dock-btn:hover:not(.active) { opacity:.7; }
-body.light-mode .dock-link {
-  color:var(--paper);
-  opacity:.45;
-}
-body.light-mode .dock-link:hover { opacity:.7; }
-.theme-toggle {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:36px; height:36px;
-  border-radius:50%;
-  border:none;
-  background:transparent;
-  color:var(--accent);
-  cursor:pointer;
-  transition:color .3s var(--ease), background .3s var(--ease), opacity .3s var(--ease);
-  margin-left:.25rem;
-  opacity:.7;
-}
-.theme-toggle:hover { opacity:1; }
-body.light-mode .theme-toggle { color:var(--paper); opacity:.45; }
-body.light-mode .theme-toggle:hover { opacity:.7; }
-.theme-toggle svg { width:18px; height:18px; }
-body.light-mode .theme-toggle .icon-sun { display:none; }
-body.light-mode .theme-toggle .icon-moon { display:inline; }
-body:not(.light-mode) .theme-toggle .icon-sun { display:inline; }
-body:not(.light-mode) .theme-toggle .icon-moon { display:none; }
-.dock-sep {
-  width:1px;
-  height:20px;
-  background:var(--line-md);
-  margin:0 .25rem;
-}
-.dock-link {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:.5rem .75rem;
-  font-family:'Geist',sans-serif;
-  font-size:.8125rem;
-  font-weight:500;
-  color:var(--accent);
-  text-decoration:none;
-  border-radius:100px;
-  transition:color .3s var(--ease), background .3s var(--ease), opacity .3s var(--ease);
-  white-space:nowrap;
-  opacity:.7;
-}
-.dock-link:hover { opacity:1; }
+.tb-tabs{position:relative;height:54px;width:152px;}
 .dock-pill{
-  position:absolute;
-  top:.375rem; left:0;   /* left:0 on purpose: moveDockPill() translates by the button's offsetLeft, which already includes the dock padding */
-  height:calc(100% - .75rem);
-  border-radius:100px;
-  background:var(--ghost-2);
-  transition:transform .45s cubic-bezier(.16,1,.3,1), width .45s cubic-bezier(.16,1,.3,1);
-  z-index:0;
-  pointer-events:none;
+  position:absolute;left:0;top:0;width:44px;height:44px;border-radius:22px;
+  background:var(--tb-active);pointer-events:none;
 }
 .dock-btn{
-  position:relative;
-  z-index:1;
-  display:flex;
-  align-items:center;
-  gap:.5rem;
-  padding:.625rem 1.5rem;
-  border-radius:100px;
-  border:none;
-  background:transparent;
-  color:var(--accent);
-  font-family:'Muli',sans-serif;
-  font-size:.8125rem;
-  font-weight:500;
-  letter-spacing:.04em;
-  cursor:pointer;
-  transition:color .3s var(--ease), transform .15s var(--ease);
-  white-space:nowrap;
-  opacity:.7;
+  position:absolute;left:0;top:0;z-index:1;width:44px;height:44px;overflow:hidden;
+  padding:0;border:0;border-radius:22px;background:transparent;color:var(--tb-ink-2);
+  cursor:pointer;transition:color .22s ease;-webkit-tap-highlight-color:transparent;
 }
-.dock-btn.active{
-  color:var(--accent);
-  font-weight:700;
-  opacity:1;
+.dock-btn.active{color:var(--tb-on-active);}
+@media(hover:hover){ .dock-btn:not(.active):hover{color:var(--tb-ink);} }
+#dock button:focus-visible{outline:2px solid var(--tb-ink);outline-offset:-2px;}
+.tb-face{position:absolute;left:13px;top:0;height:44px;display:flex;align-items:center;gap:7.92px;white-space:nowrap;pointer-events:none;}
+.tb-icon{flex:none;display:inline-flex;width:18px;height:18px;}
+.tb-icon svg{width:100%;height:100%;overflow:visible;}
+.dock-btn.active .tb-icon[data-motion="hop"] svg{animation:tb-hop .62s cubic-bezier(.3,.7,.3,1);}
+.dock-btn.active .tb-icon[data-motion="pop"] svg{animation:tb-pop .62s cubic-bezier(.3,.7,.3,1);}
+@keyframes tb-hop{30%{transform:translateY(-3.5px) scale(1.06);}62%{transform:translateY(.8px) scale(.98);}84%{transform:translateY(-.3px);}}
+@keyframes tb-pop{30%{transform:scale(.8);}64%{transform:scale(1.1);}86%{transform:scale(.98);}}
+.tb-label{
+  font-family:'Muli',sans-serif;font-size:14px;font-weight:700;
+  opacity:0;filter:blur(5px);transform:translateX(-4px);
+  transition:opacity .1s ease, filter .12s ease, transform .14s ease-in;
 }
-.dock-btn:hover:not(.active){opacity:.9;}
-.dock-btn:active{transform:scale(.96);}
-.dock-sep{
-  width:1px;height:20px;
-  background:var(--line);
-  margin:0 .25rem;
+.dock-btn.active .tb-label{
+  opacity:1;filter:none;transform:none;
+  transition:opacity .2s ease .09s, filter .22s ease .09s, transform .46s cubic-bezier(.3,1.3,.5,1) .09s;
 }
-.dock-indicator{
-  width:4px;height:4px;
-  border-radius:50%;
-  background:var(--accent);
-  opacity:0;
-  transition:opacity .3s;
+.dock-sep{width:1px;height:20px;background:var(--line-md);margin:0 5px 0 0;}
+.theme-toggle{
+  display:flex;align-items:center;justify-content:center;width:44px;height:44px;
+  padding:0;border:0;border-radius:50%;background:transparent;color:var(--tb-ink-2);
+  cursor:pointer;transition:color .22s ease;
 }
-.dock-btn.active .dock-indicator{opacity:1;}
+.theme-toggle:hover{color:var(--tb-ink);}
+.theme-toggle svg{width:18px;height:18px;}
+body.light-mode .theme-toggle .icon-sun{display:none;}
+body.light-mode .theme-toggle .icon-moon{display:inline;}
+body:not(.light-mode) .theme-toggle .icon-sun{display:inline;}
+body:not(.light-mode) .theme-toggle .icon-moon{display:none;}
+@media(prefers-reduced-motion:reduce){
+  .dock-btn, .dock-btn .tb-label{transition:none !important;}
+  .dock-btn .tb-label{filter:none;}
+  .dock-btn.active .tb-icon svg{animation:none !important;}
+}
 
 /* ===== TOP RIGHT IDENTITY (hidden — replaced by #top-nav) ===== */
 #identity{ display:none; }
@@ -470,26 +406,16 @@ body:not(.light-mode) .theme-toggle .icon-moon { display:none; }
 }
 .projects-header.stuck .ph-count{opacity:0;transform:translateY(-6px);pointer-events:none;}
 
-/* 2 — Marquee */
-.ph-marquee{
-  overflow:hidden;
+/* 2 - Where I've designed (Dec 2026: replaces the scrolling industries marquee) */
+.ph-work{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2.5rem;
   border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  padding:.625rem 0;margin:0 -3.5rem;
-  opacity:0;max-height:3rem;
-  transition:opacity .35s var(--ease), max-height .4s var(--ease), padding .4s var(--ease), border-color .4s var(--ease);
+  padding:.875rem 3.5rem;margin:0 -3.5rem;font-family:'Geist',sans-serif;
 }
-.eyebrow-ready .ph-marquee{opacity:1;}
-.projects-header.stuck .ph-marquee{max-height:2rem;opacity:1;padding-top:.3rem;padding-bottom:.3rem;}
-.ph-marquee-track{
-  display:flex;gap:2.5rem;animation:mFlow 22s linear infinite;width:max-content;
-}
-@keyframes mFlow{from{transform:translateX(0);}to{transform:translateX(-50%);}}
-.ph-mitem{
-  font-family:'Geist',sans-serif;font-size:.8125rem;
-  letter-spacing:0;text-transform:none;color:var(--ash);
-  white-space:nowrap;display:flex;align-items:center;gap:2.5rem;
-}
-.ph-msep{color:var(--accent);}
+.ph-work-label{font-size:.8125rem;font-weight:400;color:var(--ash);margin:0;}
+.ph-work-list{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.5rem 2.5rem;list-style:none;margin:0;padding:0;}
+.ph-work-list li{font-size:.9375rem;font-weight:600;color:var(--paper);}
+.ph-work-list small{display:inline-block;font-size:.75rem;font-weight:400;color:var(--ash);margin-left:.5rem;}
 
 /* 3 — Filters bar (below marquee) */
 .ph-filters-bar{
@@ -532,7 +458,8 @@ body:not(.light-mode) .theme-toggle .icon-moon { display:none; }
   .projects-header{padding:1.5rem 1.5rem 0;margin:-2rem -1.5rem 0;}
   .projects-header.stuck{padding:.75rem 1.5rem;}
   .ph-title{white-space:normal;font-size:clamp(2rem,7vw,3rem);}
-  .ph-marquee{margin:0 -1.5rem;}
+  .ph-work{margin:0 -1.5rem;padding:.875rem 1.5rem;flex-direction:column;}
+  .ph-work-list{gap:.375rem 1.25rem;}
   .ph-filters-bar{padding:.875rem 1.5rem 1rem;}
   .ph-filters-bar{flex-wrap:wrap;gap:.5rem;position:relative;}
 
@@ -1482,24 +1409,6 @@ body:not(.light-mode) .theme-toggle .icon-moon { display:none; }
 .eyebrow-ready .eyebrow-inner{
   letter-spacing:.15em;opacity:1;transform:translateX(0);
 }
-/* Marquee strip under header */
-.ph-marquee{
-  overflow:hidden;border-top:1px solid var(--line);
-  padding:.6rem 0;margin-top:1.25rem;
-  opacity:0;transition:opacity .35s var(--ease), max-height .4s var(--ease), padding .4s var(--ease), border-color .4s var(--ease);
-}
-.eyebrow-ready .ph-marquee{opacity:1;}
-.ph-marquee-track{
-  display:flex;gap:3rem;white-space:nowrap;
-  animation:mFlow 22s linear infinite;
-}
-.ph-mitem{
-  font-family:'Geist',sans-serif;font-size:.875rem;
-  letter-spacing:0;text-transform:none;color:var(--ash);
-  flex-shrink:0;display:flex;align-items:center;gap:1.25rem;
-}
-.ph-msep{color:var(--accent);}
-@keyframes mFlow{from{transform:translateX(0);}to{transform:translateX(-50%);}}
 /* Project count badge */
 .ph-count{
   font-family:'Geist',sans-serif;font-size:.8125rem;
@@ -3183,6 +3092,43 @@ body.light-mode .tile-sukupay-ds .tile-name {
   }
 }
 
+/* ===== INDUSTRIES (Dec 2026): two large rows that drift and speed up with scroll ===== */
+.ind{padding:0 0 3rem;overflow:hidden;}
+.ind-head{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:0 3.5rem;margin-bottom:1.5rem;}
+.ind-pause{
+  font-family:'Geist',sans-serif;font-size:.8125rem;color:var(--ash);background:transparent;
+  border:1px solid var(--line-md);border-radius:100px;min-height:44px;padding:0 1.125rem;cursor:pointer;
+  transition:color .2s ease,border-color .2s ease;
+}
+.ind-pause:hover{color:var(--paper);border-color:var(--ash);}
+.ind-pause:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.ind-rows{
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
+}
+.ind-row{overflow:hidden;padding:.08em 0;font-family:'Geist',sans-serif;font-size:clamp(2.75rem,8.5vw,7.5rem);line-height:1.12;}
+.ind-track{display:flex;width:max-content;will-change:transform;}
+.ind-group{display:flex;flex:none;}
+.ind-word{
+  white-space:nowrap;padding-right:.65em;font-weight:600;letter-spacing:-.045em;color:var(--paper);
+  cursor:default;transition:color .25s ease,opacity .25s ease;
+}
+.ind-row--soft .ind-word{font-weight:300;color:var(--ash);}
+@media(hover:hover){
+  .ind-row:hover .ind-word{opacity:.3;}
+  .ind-row:hover .ind-word:hover{opacity:1;color:var(--accent);}
+}
+.ind-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+@media(max-width:768px){ .ind-head{padding:0 1.5rem;} }
+@media(prefers-reduced-motion:reduce){
+  .ind-pause{display:none;}
+  .ind-rows{-webkit-mask-image:none;mask-image:none;padding:0 1.5rem;}
+  .ind-row{font-size:clamp(2rem,5vw,3.5rem);}
+  .ind-track{width:auto;justify-content:center;transform:none !important;}
+  .ind-group{flex-wrap:wrap;justify-content:center;}
+  .ind-group + .ind-group{display:none;}
+}
+
 /* ===== WORK: SELECTED + MORE (Oct 2026) =====
    Replaces the 14-tile gallery. Four featured cases, then every other case in a
    compact grid. Name and one-line outcome are always visible (no hover reveal),
@@ -3352,15 +3298,15 @@ body.light-mode .work{ --wc-muted:#5E5E6C; }
 
 <!-- Floating Pill Navigation (bottom) -->
 <nav id="dock" role="navigation" aria-label="Main navigation">
-  <div class="dock-pill" id="dock-pill"></div>
-  <button class="dock-btn active" data-view="projects" onclick="switchView('projects')">
-    <div class="dock-indicator"></div>
-    Home
-  </button>
-  <button class="dock-btn" data-view="dashboard" onclick="switchView('dashboard')">
-    <div class="dock-indicator"></div>
-    About Me
-  </button>
+  <div class="tb-tabs" id="tb-tabs">
+    <div class="dock-pill" id="dock-pill" aria-hidden="true"></div>
+    <button type="button" class="dock-btn active" data-view="projects" onclick="switchView('projects')" aria-label="Home" title="Home" aria-current="page">
+      <span class="tb-face"><span class="tb-icon" data-motion="hop" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg></span><span class="tb-label">Home</span></span>
+    </button>
+    <button type="button" class="dock-btn" data-view="dashboard" onclick="switchView('dashboard')" aria-label="About Me" title="About Me">
+      <span class="tb-face"><span class="tb-icon" data-motion="pop" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span><span class="tb-label">About Me</span></span>
+    </button>
+  </div>
   <div class="dock-sep"></div>
   <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light/dark mode">
     <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -3399,22 +3345,16 @@ body.light-mode .work{ --wc-muted:#5E5E6C; }
 
   <div class="projects-header" id="proj-header">
 
-    <!-- MARQUEE -->
-    <div class="ph-marquee">
-      <div class="ph-marquee-track">
-        <div class="ph-mitem">Fintech <span class="ph-msep">✦</span></div>
-        <div class="ph-mitem">Mobility <span class="ph-msep">✦</span></div>
-        <div class="ph-mitem">Food tech <span class="ph-msep">✦</span></div>
-        <div class="ph-mitem">Access control <span class="ph-msep">✦</span></div>
-        <div class="ph-mitem">E-commerce <span class="ph-msep">✦</span></div>
-        <div class="ph-mitem">Design systems <span class="ph-msep">✦</span></div>
-        <div class="ph-mitem">Fintech <span class="ph-msep">✦</span></div>
-        <div class="ph-mitem">Mobility <span class="ph-msep">✦</span></div>
-        <div class="ph-mitem">Food tech <span class="ph-msep">✦</span></div>
-        <div class="ph-mitem">Access control <span class="ph-msep">✦</span></div>
-        <div class="ph-mitem">E-commerce <span class="ph-msep">✦</span></div>
-        <div class="ph-mitem">Design systems <span class="ph-msep">✦</span></div>
-      </div>
+    <!-- WHERE I'VE DESIGNED -->
+    <div class="ph-work">
+      <h2 class="ph-work-label" id="ph-work-label">Where I've designed</h2>
+      <ul class="ph-work-list" aria-labelledby="ph-work-label">
+        <li>SukuPay</li>
+        <li>itti</li>
+        <li>Beyond Art Group</li>
+        <li>TheFork · TripAdvisor</li>
+        <li>Restorando<small>Acquired by TheFork · TripAdvisor (2019)</small></li>
+      </ul>
     </div>
 
     <!-- FILTERS REMOVED — Agosto 2026 -->
@@ -3602,6 +3542,19 @@ body.light-mode .work{ --wc-muted:#5E5E6C; }
           <p class="wc-line">Seven brands in one store. A 17-hour team sprint I led.</p>
         </div>
       </a>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES (Dec 2026) -->
+  <section class="ind" id="industries" aria-labelledby="ind-label">
+    <div class="ind-head">
+      <h2 class="work-label" id="ind-label">Industries</h2>
+      <button type="button" class="ind-pause" id="ind-pause">Pause motion</button>
+    </div>
+    <ul class="ind-sr"><li>Fintech</li><li>Mobility</li><li>Food tech</li><li>Access control</li><li>E-commerce</li><li>Design systems</li></ul>
+    <div class="ind-rows" aria-hidden="true">
+      <div class="ind-row" data-dir="-1"><div class="ind-track"><div class="ind-group"><span class="ind-word">Fintech</span><span class="ind-word">Mobility</span><span class="ind-word">Food tech</span><span class="ind-word">Access control</span><span class="ind-word">E-commerce</span><span class="ind-word">Design systems</span></div></div></div>
+      <div class="ind-row ind-row--soft" data-dir="1"><div class="ind-track"><div class="ind-group"><span class="ind-word">Access control</span><span class="ind-word">E-commerce</span><span class="ind-word">Design systems</span><span class="ind-word">Fintech</span><span class="ind-word">Mobility</span><span class="ind-word">Food tech</span></div></div></div>
     </div>
   </section>
 </div>
@@ -6014,21 +5967,96 @@ function toggleTheme(){
   } catch(e){ document.body.classList.add('light-mode'); }
 })();
 
-/* DOCK PILL — slides behind the active button instead of popping in/out */
-function moveDockPill(){
-  var pill=document.getElementById('dock-pill');
-  var active=document.querySelector('.dock-btn.active');
-  if(!pill||!active) return;
-  pill.style.width=active.offsetWidth+'px';
-  pill.style.transform='translateX('+active.offsetLeft+'px)';
-}
-window.addEventListener('resize', moveDockPill);
+/* DOCK - spring motion ported from uilibrary.dev Tab bar. moveDockPill() re-aims the springs
+   at whichever .dock-btn is active. */
+var moveDockPill = (function(){
+  var H=44, PAD=5, GAP=3, TRAIL_DELAY=62;
+  var GROW={k:240,c:20}, SHRINK={k:260,c:24}, LEAD={k:260,c:24}, TRAIL={k:250,c:20}, PRESS={k:520,c:18};
+  var S=null, frame=0;
+  function spring(v,feel){ return {value:v, velocity:0, target:v, feel:feel, next:null}; }
+  function parts(){
+    return {tray:document.getElementById('tb-tabs'), pill:document.getElementById('dock-pill'),
+            tabs:Array.prototype.slice.call(document.querySelectorAll('#tb-tabs .dock-btn'))};
+  }
+  function advance(s,now,dt){
+    if(s.next && now>=s.next.at){ s.target=s.next.target; s.next=null; }
+    for(var t=0;t<dt;t+=1/240){
+      var step=Math.min(1/240,dt-t);
+      s.velocity+=(s.feel.k*(s.target-s.value)-s.feel.c*s.velocity)*step;
+      s.value+=s.velocity*step;
+    }
+    if(Math.abs(s.target-s.value)<0.01 && Math.abs(s.velocity)<0.01){ s.value=s.target; s.velocity=0; }
+    return !!s.next || s.value!==s.target;
+  }
+  function paint(){
+    var p=parts();
+    p.tabs.forEach(function(b,i){
+      b.style.transform='translate3d('+S.xs[i].value+'px,'+PAD+'px,0) scale('+S.press[i].value+')';
+      b.style.width=S.widths[i].value+'px';
+    });
+    p.tray.style.width=S.tray.value+'px';
+    p.pill.style.transform='translate3d('+S.left.value+'px,'+PAD+'px,0)';
+    p.pill.style.width=Math.max(0,S.right.value-S.left.value)+'px';
+  }
+  function run(){
+    cancelAnimationFrame(frame);
+    var last=performance.now();
+    function tick(now){
+      var dt=Math.max(0,Math.min(now-last,64))/1000; last=now;
+      var moving=false;
+      S.xs.concat(S.widths,S.press,[S.tray,S.left,S.right]).forEach(function(s){ moving=advance(s,now,dt)||moving; });
+      paint();
+      if(moving) frame=requestAnimationFrame(tick);
+    }
+    frame=requestAnimationFrame(tick);
+  }
+  function move(){
+    var p=parts();
+    if(!p.tray||!p.tabs.length) return;
+    var index=0;
+    p.tabs.forEach(function(b,i){
+      if(b.classList.contains('active')){ index=i; b.setAttribute('aria-current','page'); }
+      else b.removeAttribute('aria-current');
+    });
+    var widths=p.tabs.map(function(b,i){
+      return i===index ? 38.92+b.querySelector('.tb-label').offsetWidth+21 : H;
+    });
+    var x=PAD, xs=widths.map(function(w){ var at=x; x+=w+GAP; return at; });
+    var total=x-GAP+PAD, left=xs[index], right=left+widths[index];
+    var still=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!S||still){
+      S={xs:xs.map(function(v){return spring(v,GROW);}), widths:widths.map(function(v){return spring(v,GROW);}),
+         press:p.tabs.map(function(){return spring(1,PRESS);}), tray:spring(total,GROW),
+         left:spring(left,LEAD), right:spring(right,LEAD)};
+      paint(); return;
+    }
+    var forward=left>S.left.target, same=left===S.left.target && right===S.right.target;
+    widths.forEach(function(w,i){ S.widths[i].feel=i===index?GROW:SHRINK; S.widths[i].target=w; S.xs[i].target=xs[i]; });
+    S.tray.target=total;
+    if(!same){
+      var lead=forward?S.right:S.left, trail=forward?S.left:S.right;
+      lead.feel=LEAD; lead.next=null; lead.target=forward?right:left;
+      trail.feel=TRAIL; trail.next={target:forward?left:right, at:performance.now()+TRAIL_DELAY};
+    }
+    run();
+  }
+  /* press: the tab grows a little and springs back */
+  function press(e,scale){
+    var b=e.target.closest && e.target.closest('#tb-tabs .dock-btn');
+    if(!b||!S) return;
+    var i=parts().tabs.indexOf(b);
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    S.press[i].target=scale; run();
+  }
+  document.addEventListener('pointerdown',function(e){press(e,1.13);});
+  document.addEventListener('pointerup',function(e){press(e,1);});
+  document.addEventListener('pointercancel',function(e){press(e,1);});
+  document.addEventListener('pointerout',function(e){press(e,1);});
+  return move;
+})();
 document.addEventListener('DOMContentLoaded', function(){
-  /* set initial position without animating in from 0 */
-  var pill=document.getElementById('dock-pill');
-  if(pill) pill.style.transition='none';
   moveDockPill();
-  if(pill) requestAnimationFrame(function(){ pill.style.transition=''; });
+  if(document.fonts) document.fonts.ready.then(moveDockPill);
 });
 
 /* VIEW SWITCH */
@@ -6356,5 +6384,43 @@ document.addEventListener('DOMContentLoaded', function(){
 <script>
 /* belo tile: scale the phone so it fills the card height, like the other covers */
 (function(){var c=document.querySelector('.wc-cover--belo');if(!c)return;var fr=c.querySelector('iframe');if(fr)window.addEventListener('load',function(){try{if(fr.contentWindow.location.href==='about:blank')fr.src=fr.getAttribute('src');}catch(e){}});var f=function(){c.style.setProperty('--bt-s',(c.clientHeight*1.06/868).toFixed(4));};f();if(window.ResizeObserver)new ResizeObserver(f).observe(c);else window.addEventListener('resize',f);})();
+</script>
+<script>
+/* INDUSTRIES - rows drift in opposite directions; scrolling adds speed. Runs only while visible. */
+(function(){
+  var section=document.getElementById('industries'), btn=document.getElementById('ind-pause');
+  if(!section||!btn||!window.requestAnimationFrame) return;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var rows=Array.prototype.map.call(section.querySelectorAll('.ind-row'),function(el){
+    var track=el.firstElementChild, group=track.firstElementChild, o={el:el,track:track,group:group,dir:+el.getAttribute('data-dir'),x:0,speed:1,hover:false};
+    for(var i=0;i<2;i++) track.appendChild(group.cloneNode(true));
+    el.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse') o.hover=true; });
+    el.addEventListener('pointerleave',function(){ o.hover=false; });
+    return o;
+  });
+  var BASE=42, boost=0, lastY=window.scrollY, last=0, frame=0, visible=false, paused=false;
+  function tick(now){
+    var dt=Math.min(now-last,64)/1000; last=now;
+    var y=window.scrollY, v=dt?Math.abs(y-lastY)/dt:0; lastY=y;
+    boost+=(Math.min(v*.28,520)-boost)*Math.min(1,dt*6);
+    rows.forEach(function(r){
+      var w=r.group.offsetWidth;
+      r.speed+=((r.hover?0:1)-r.speed)*Math.min(1,dt*7);
+      if(w){
+        r.x=(r.x+r.dir*(BASE+boost)*r.speed*dt)%w;
+        r.track.style.transform='translate3d('+(r.x>0?r.x-w:r.x)+'px,0,0)';
+      }
+    });
+    frame=requestAnimationFrame(tick);
+  }
+  function sync(){
+    cancelAnimationFrame(frame);
+    if(visible && !paused && !reduce.matches){ last=performance.now(); lastY=window.scrollY; frame=requestAnimationFrame(tick); }
+  }
+  btn.addEventListener('click',function(){
+    paused=!paused; btn.textContent=paused?'Play motion':'Pause motion'; sync();
+  });
+  new IntersectionObserver(function(e){ visible=e[0].isIntersecting; sync(); }).observe(section);
+})();
 </script>
 </body></html>
