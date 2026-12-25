@@ -186,12 +186,16 @@ body:not(.light-mode) .theme-toggle .icon-moon{display:none;}
   content:'';
   position:absolute;
   top:0; bottom:0;
-  width:6rem;
+  width:4rem;
   z-index:2;
   pointer-events:none;
 }
-.project-carousel::before { left:0; background:linear-gradient(to right, var(--void), transparent); }
-.project-carousel::after { right:0; background:linear-gradient(to left, var(--void), transparent); }
+.project-carousel::before { left:0; background:linear-gradient(to right,
+  color-mix(in srgb,var(--void) 65%,transparent) 0, color-mix(in srgb,var(--void) 38%,transparent) 30%,
+  color-mix(in srgb,var(--void) 14%,transparent) 62%, transparent); }
+.project-carousel::after { right:0; background:linear-gradient(to left,
+  color-mix(in srgb,var(--void) 65%,transparent) 0, color-mix(in srgb,var(--void) 38%,transparent) 30%,
+  color-mix(in srgb,var(--void) 14%,transparent) 62%, transparent); }
 .project-carousel {
   /* el scroll vertical de la página sigue siendo del navegador;
      el gesto horizontal lo maneja el carousel */
@@ -237,7 +241,7 @@ body:not(.light-mode) .theme-toggle .icon-moon{display:none;}
   .carousel-card img { height: 250px; }
   .project-carousel { padding: 1.5rem 0 4.25rem; } /* header sube -4rem en mobile */
   .project-carousel::before,
-  .project-carousel::after { width: 2rem; }
+  .project-carousel::after { width: 1.25rem; }
 }
 
 /* ===== HELLO HERO ===== */
@@ -5672,8 +5676,9 @@ document.addEventListener('DOMContentLoaded',function(){
   if(cards.length<2||cards.length%2) return;       // el track tiene los proyectos duplicados una vez
   var half=cards.length/2;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var LOOP_SECONDS=30;                             // tiempo de una vuelta completa en auto-avance
-  var period=0, offset=0, vel=0, last=0, raf=0;
+  var HOLD=1600, DUR=1200, STAGGER=220;            // ms: pause, one step, extra delay of the rightmost card
+  var step=null, waited=0;
+  var started=false, period=0, offset=0, vel=0, last=0, raf=0;
   var held=false, moved=false, hovering=false, visible=true;
   var pid=null, startX=0, startOffset=0, lastX=0, lastT=0, vx=0;
 
@@ -5683,9 +5688,47 @@ document.addEventListener('DOMContentLoaded',function(){
     img.addEventListener('load',measure);
   });
 
+  /* cubic-bezier(.65,0,.15,1): quick pick up, long soft landing */
+  function ease(x){
+    if(x<=0) return 0; if(x>=1) return 1;
+    var lo=0, hi=1, u=x;
+    for(var i=0;i<22;i++){
+      u=(lo+hi)/2;
+      var bx=3*.65*u*(1-u)*(1-u)+3*.15*u*u*(1-u)+u*u*u;
+      if(bx<x) lo=u; else hi=u;
+    }
+    return 3*u*u*(1-u)+u*u*u;
+  }
+  function centre(i){ return cards[i].offsetLeft-cards[0].offsetLeft+cards[i].offsetWidth/2-wrap.clientWidth/2; }
+  /* distance to centre the next card */
+  function nextDistance(){
+    var best=Infinity;
+    for(var i=0;i<half;i++){
+      var d=((centre(i)-offset)%period+period)%period;
+      if(d>4&&d<best) best=d;
+    }
+    return best===Infinity?0:best;
+  }
+  function settle(){
+    step=null; waited=0;
+    for(var i=0;i<cards.length;i++) cards[i].style.translate='';
+  }
+  /* cards further right start a little later, so the gaps stretch and close */
+  function advance(dt){
+    step.t+=dt*1000;
+    var lead=ease(step.t/DUR);
+    offset=step.from+step.by*lead; wrapOffset(); apply();
+    var W=wrap.clientWidth||1;
+    for(var i=0;i<cards.length;i++){
+      var x=cards[i].offsetLeft-cards[0].offsetLeft-offset+step.by*lead;
+      var delay=Math.max(0,Math.min(1,x/W))*STAGGER;
+      cards[i].style.translate=(step.by*(lead-ease((step.t-delay)/DUR))).toFixed(2)+'px 0';
+    }
+    if(step.t>=DUR+STAGGER) settle();
+  }
   function measure(){
     var p=cards[half].getBoundingClientRect().left-cards[0].getBoundingClientRect().left;
-    if(p>0) period=p;
+    if(p>0){ period=p; if(!started){ offset=centre(0); wrapOffset(); apply(); } }
   }
   function wrapOffset(){
     if(period>0){ offset%=period; if(offset<0) offset+=period; }
@@ -5697,10 +5740,16 @@ document.addEventListener('DOMContentLoaded',function(){
     raf=0;
     var dt=Math.min(Math.max((t-last)/1000,0),.05); last=t;
     if(!held&&period>0){
-      var target=(hovering||reduce)?0:period/LOOP_SECONDS;
-      vel=target+(vel-target)*Math.exp(-dt/.4);      // el impulso del swipe se va frenando hasta la velocidad normal
-      if(Math.abs(vel-target)<.5) vel=target;
-      offset+=vel*dt; wrapOffset(); apply();
+      if(step){ advance(dt); }
+      else if(vel){                                  // swipe momentum slows to a stop
+        vel*=Math.exp(-dt/.4);
+        if(Math.abs(vel)<30) vel=0;
+        offset+=vel*dt; wrapOffset(); apply();
+      }
+      else if(!hovering&&!reduce){
+        waited+=dt*1000;
+        if(waited>=HOLD){ started=true; step={from:offset, by:nextDistance(), t:0}; }
+      }
     }
     schedule();
   }
@@ -5738,7 +5787,7 @@ document.addEventListener('DOMContentLoaded',function(){
   track.addEventListener('pointerdown',function(e){
     if(pid!==null) return;
     if(e.pointerType==='mouse'&&e.button!==0) return;
-    pid=e.pointerId; held=true; moved=false;
+    pid=e.pointerId; held=true; moved=false; started=true; settle(); vel=0;
     startX=lastX=e.clientX; startOffset=offset; lastT=e.timeStamp; vx=0;
     window.addEventListener('pointermove',onMove,{passive:true});
     window.addEventListener('pointerup',onUp);

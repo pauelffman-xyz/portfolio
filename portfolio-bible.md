@@ -1,6 +1,8 @@
 # Paula Elffman — Portfolio OS · Design Bible
 
-*Última actualización: 24 de diciembre de 2026. **Home: franja "Where I've designed" y dock nuevo.** En `index.html`, el marquee de industrias se reemplazó por una franja fija con las empresas, y el dock pasó a ser un tab bar con íconos y píldora elástica, portado de uilibrary.dev. Los docks de los cases todavía son los anteriores. Ver "Franja Where I've designed y dock tab bar (24 de diciembre de 2026)".*
+*Última actualización: 25 de diciembre de 2026. **Home: carousel por pasos, gradientes suaves y sección Industries.** El carousel avanza de a una card con un movimiento elástico y se sigue pudiendo arrastrar; los gradientes de los costados son más suaves; las industrias vuelven como sección propia al final de la home, y la franja suma Beyond Art Group. Ver "Carousel por pasos, gradientes e Industries (25 de diciembre de 2026)".*
+
+*Última actualización previa: 24 de diciembre de 2026. **Home: franja "Where I've designed" y dock nuevo.** En `index.html`, el marquee de industrias se reemplazó por una franja fija con las empresas, y el dock pasó a ser un tab bar con íconos y píldora elástica, portado de uilibrary.dev. Los docks de los cases todavía son los anteriores. Ver "Franja Where I've designed y dock tab bar (24 de diciembre de 2026)".*
 
 *Última actualización previa: 15 de diciembre de 2026. **About: Toolkit con Claude primero y párrafo de conversational UX.** El Toolkit pasa a 9 herramientas, en este orden: Claude, Figma, Multica AI (nueva), Granola, Maze, Supertesting, Amplitude, Notion, Jira. La grilla pasa de 4 a 3 columnas (3×3). El tercer párrafo del About suma conversational UX y a Claude como thinking partner. Ver "About: Toolkit con Claude primero y conversational UX (15 de diciembre de 2026)" en AJUSTES RÁPIDOS POST-REVIEW.*
 
@@ -294,7 +296,8 @@ Body
 │   ├── .hello-hero     Sección "Hi, I'm Pau." + roles + subtítulo
 │   ├── .project-carousel  Carousel horizontal infinito de imágenes de proyectos
 │   ├── .projects-header  Franja "Where I've designed" (.ph-work)
-│   └── .gallery        Grid de tiles
+│   ├── .gallery        Grid de tiles
+│   └── .ind            Industries (dos filas en movimiento, al final de la home)
 ├── #dashboard-view     Vista de about/experiencia (.view)
 ├── #case-panel         Panel overlay para cases (display:none / .open)
 ├── Templates           <template id="tpl-*"> para cases overlay
@@ -361,6 +364,8 @@ Sección dentro de `#projects-view`, **entre** el `.hello-hero` y el `.projects-
 **Regla para el futuro:** para agregar un proyecto al carousel, agregar un `<div class="carousel-card"><img>` nuevo en **ambas mitades** del track (la original y la duplicada) para mantener el loop. Para quitar los placeholders grises, reemplazar las imágenes 02 y 04 con covers reales de proyectos.
 
 ### Carousel — auto-avance + arrastre (Octubre 2026)
+
+> ⚠️ **25 de diciembre de 2026:** el auto-avance continuo (`LOOP_SECONDS`) se reemplazó por pasos. El arrastre, las pausas y el click siguen igual. Ver "Carousel por pasos, gradientes e Industries".
 
 *Octubre 2026 — ✅ nuevo, a pedido ("que ande solo y a su vez pueda pasarlo con la mano")*
 
@@ -3756,4 +3761,34 @@ En Experience decía incubadora "La Nube". Es **La Nave Madrid** (programa de ac
 - **Accesibilidad:** son botones de navegación con `aria-current="page"` y `aria-label`; no se usa el patrón de tabs con flechas del original. Con `prefers-reduced-motion` el cambio es inmediato.
 - **JS:** `moveDockPill()` conserva el nombre y ahora reapunta los springs a la `.dock-btn.active`. `switchView()` no cambió.
 - **Probado:** 1440px y 390px, clics, cambio de tema y `index.html#about`. La prueba no cargó las imágenes ni las fuentes de Google.
+
+---
+
+## Carousel por pasos, gradientes e Industries (25 de diciembre de 2026)
+
+*✅ Aplicado en `index.html` y aprobado por Paula*
+
+### Carousel: movimiento por pasos
+
+- **Referencia:** un video de cards que avanzan de a una (marca Sidebar), que Paula pasó como ejemplo.
+- **Comportamiento:** pausa de 1,6s y un paso que deja la card siguiente en el centro.
+- **Números a tocar:** `HOLD=1600` (pausa), `DUR=1200` (duración del paso), `STAGGER=220` (retraso de la card de más a la derecha), todo en ms. Curva `cubic-bezier(.65,0,.15,1)`.
+- **Elasticidad:** cada card usa la propiedad CSS `translate` para atrasarse según su posición; así no pisa el `transform` del hover.
+- **A mano:** arrastre con dedo o mouse, con impulso al soltar; después vuelve a centrar y retoma solo.
+- **Se mantiene:** pausa con hover, click que abre el case, sin avance con `prefers-reduced-motion`.
+- **Probado:** 1280px, 390px y arrastre táctil simulado. Falta probarlo en un celular físico.
+
+### Carousel: gradientes laterales
+
+- Ancho: 4rem en desktop (antes 6rem) y 1.25rem en mobile (antes 2rem).
+- El borde arranca al 65% de `--void` y baja en cuatro paradas (antes era opaco). Aprobado: "perfecto ese gradiente".
+
+### Sección Industries (`.ind`)
+
+- **Lugar:** al final de la home, después de More work.
+- **Contenido:** Fintech, Mobility, Food tech, Access control, E-commerce, Design systems. Sin estrellas ni otros separadores.
+- **Movimiento:** dos filas en sentidos opuestos (`BASE=26` px/s) que aceleran un poco al scrollear. Solo corre cuando se ve.
+- **Tamaño:** `clamp(1.5rem,3.4vw,3rem)`. La primera versión era mucho más grande; Paula la pidió más chica y sutil.
+- **Hover:** la fila frena, la palabra se pone en `--accent` y las demás se apagan.
+- **Accesibilidad:** botón "Pause motion", lista oculta para lectores de pantalla, y lista quieta con `prefers-reduced-motion`.
 
