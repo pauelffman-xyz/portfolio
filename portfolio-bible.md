@@ -3790,5 +3790,5 @@ En Experience decía incubadora "La Nube". Es **La Nave Madrid** (programa de ac
 - **Movimiento:** dos filas en sentidos opuestos (`BASE=26` px/s) que aceleran un poco al scrollear. Solo corre cuando se ve.
 - **Tamaño:** `clamp(1.5rem,3.4vw,3rem)`. La primera versión era mucho más grande; Paula la pidió más chica y sutil.
 - **Hover:** la fila frena, la palabra se pone en `--accent` y las demás se apagan.
-- **Accesibilidad:** botón "Pause motion", lista oculta para lectores de pantalla, y lista quieta con `prefers-reduced-motion`.
+- **Accesibilidad:** botón de pausa solo ícono (con `aria-label`, área de 44px), lista oculta para lectores de pantalla, y lista quieta con `prefers-reduced-motion`.
 

@@ -3101,10 +3101,14 @@ body.light-mode .tile-sukupay-ds .tile-name {
 .ind-head{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:0 3.5rem;margin-bottom:1.5rem;}
 .ind-pause{
   font-family:'Geist',sans-serif;font-size:.8125rem;color:var(--ash);background:transparent;
-  border:1px solid var(--line-md);border-radius:100px;min-height:44px;padding:0 1.125rem;cursor:pointer;
-  transition:color .2s ease,border-color .2s ease;
+  border:0;border-radius:50%;width:44px;height:44px;padding:0;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;margin-right:-14px;
+  transition:color .2s ease;
 }
-.ind-pause:hover{color:var(--paper);border-color:var(--ash);}
+.ind-pause svg{width:16px;height:16px;fill:currentColor;}
+.ind-pause .i-play,.ind-pause.is-paused .i-pause{display:none;}
+.ind-pause.is-paused .i-play{display:block;}
+.ind-pause:hover{color:var(--paper);}
 .ind-pause:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 .ind-rows{
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
@@ -3553,7 +3557,7 @@ body.light-mode .work{ --wc-muted:#5E5E6C; }
   <section class="ind" id="industries" aria-labelledby="ind-label">
     <div class="ind-head">
       <h2 class="work-label" id="ind-label">Industries</h2>
-      <button type="button" class="ind-pause" id="ind-pause">Pause motion</button>
+      <button type="button" class="ind-pause" id="ind-pause" aria-label="Pause motion" title="Pause motion"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg></button>
     </div>
     <ul class="ind-sr"><li>Fintech</li><li>Mobility</li><li>Food tech</li><li>Access control</li><li>E-commerce</li><li>Design systems</li></ul>
     <div class="ind-rows" aria-hidden="true">
@@ -6467,7 +6471,9 @@ document.addEventListener('DOMContentLoaded', function(){
     if(visible && !paused && !reduce.matches){ last=performance.now(); lastY=window.scrollY; frame=requestAnimationFrame(tick); }
   }
   btn.addEventListener('click',function(){
-    paused=!paused; btn.textContent=paused?'Play motion':'Pause motion'; sync();
+    paused=!paused;
+    var name=paused?'Play motion':'Pause motion';
+    btn.setAttribute('aria-label',name); btn.title=name; btn.classList.toggle('is-paused',paused); sync();
   });
   new IntersectionObserver(function(e){ visible=e[0].isIntersecting; sync(); }).observe(section);
 })();
