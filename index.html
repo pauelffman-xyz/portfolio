@@ -3278,6 +3278,65 @@ body.light-mode .work{ --wc-muted:#5E5E6C; }
   .work-card.wc-pre{ opacity:1; transform:none; }
   .work-card:hover .wc-cover,.work-card:hover .wc-cover img,.work-card:hover .wc-cover video{ transform:none; }
 }
+
+/* ===== ABOUT: shorter experience + scroll motion (Dec 2026) ===== */
+.xp-all{font-family:'Geist',sans-serif;font-size:.875rem;font-weight:600;color:var(--paper);background:transparent;border:1px solid var(--line-md);border-radius:100px;padding:.5rem 1.125rem;min-height:44px;cursor:pointer;margin:-2.5rem 0 1.5rem;}
+.xp-all:focus-visible,.xp-btn:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px;}
+.xp .dv-job{padding-top:1.5rem;padding-bottom:1.5rem;}
+.xp .dv-role{margin:0;}
+.xp-btn{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:1.25rem;width:100%;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;}
+.xp .dv-job:not(.is-open) .xp-btn::after{content:'';position:absolute;inset:0;}
+.xp-hl{font-size:.875rem;font-weight:500;letter-spacing:0;color:var(--tl-meta);text-align:right;}
+.xp-ico{position:relative;width:14px;height:14px;}
+.xp-ico::before,.xp-ico::after{content:'';position:absolute;left:0;top:6px;width:14px;height:2px;background:var(--tl-num);transition:transform .45s var(--ease);}
+.xp-ico::after{transform:rotate(90deg);}
+.is-open .xp-ico::after{transform:rotate(0);}
+.xp-body{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .55s var(--ease),visibility 0s linear .55s;}
+.xp-in{min-height:0;overflow:hidden;}
+.xp-in > :first-child{margin-top:1rem;}
+.is-open .xp-body{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .55s var(--ease),visibility 0s;}
+.xp .dv-job,.xp .dv-group-head{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease),background-color .35s ease;}
+.xp .dv-job.is-seen,.xp .dv-group-head.is-seen{opacity:1;transform:none;}
+.sw{transition:opacity .25s linear;}
+@media(max-width:768px){
+  .xp .dv-job{gap:.5rem;}
+  .xp-btn{grid-template-columns:minmax(0,1fr) auto;gap:.25rem 1rem;}
+  .xp-hl{grid-column:1;grid-row:2;text-align:left;}
+  .xp-ico{grid-column:2;grid-row:1;}
+}
+@media(prefers-reduced-motion:reduce){
+  .xp .dv-job,.xp .dv-group-head{opacity:1;transform:none;transition:none;}
+  .xp-body,.is-open .xp-body,.xp-ico::after{transition:none;}
+}
+
+/* ===== MY SUPERPOWER as a live transfer (Dec 2026). Always dark, both site modes. ===== */
+.hs-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:2.5rem 4rem;align-items:center;max-width:1100px;border:0;background:radial-gradient(70% 90% at 100% 0%,rgba(34,240,164,.16),transparent 70%),#131319;}
+.hs-feature .hs-eyebrow{color:#A9A9BC;}
+.hs-feature .hs-super-title{color:#F4F4F6;}
+.hs-feature .hs-super-sub{color:#B9B9C8;margin:0;}
+.hs-feature .hs-scramble-char{color:#22F0A4;}
+.tx{font-family:'Geist',sans-serif;background:#1C1C25;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:1.5rem;color:#F4F4F6;box-shadow:0 30px 60px -30px rgba(0,0,0,.8);}
+.tx-pair{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;}
+.tx-pair div{background:rgba(255,255,255,.05);border-radius:12px;padding:.75rem .875rem;}
+.tx dt{font-size:.75rem;color:#A9A9BC;margin-bottom:.25rem;}
+.tx dd{font-size:1rem;font-weight:700;letter-spacing:-.02em;}
+.tx dd.tx-get{color:#22F0A4;}
+.tx-steps{list-style:none;margin:1.25rem 0;padding:0;}
+.tx-steps li{position:relative;padding:0 0 1.125rem 2.25rem;}
+.tx-steps li:last-child{padding-bottom:0;}
+.tx-steps li:not(:last-child)::before,.tx-steps li:not(:last-child)::after{content:'';position:absolute;left:9px;top:22px;bottom:2px;width:2px;background:rgba(255,255,255,.12);}
+.tx-steps li:not(:last-child)::after{background:#22F0A4;transform:scaleY(0);transform-origin:top;transition:transform .45s linear calc(var(--i)*.55s + .2s);}
+.tx-steps i{position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.2);transition:background-color .25s ease calc(var(--i)*.55s),border-color .25s ease calc(var(--i)*.55s);}
+.tx-steps i::after{content:'';position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #131319;border-width:0 2px 2px 0;transform:rotate(45deg);}
+.tx-steps b{display:block;font-size:.9375rem;font-weight:600;line-height:20px;}
+.tx-steps span{display:block;font-size:.8125rem;color:#A9A9BC;margin-top:.125rem;}
+.tx-foot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed rgba(255,255,255,.16);padding-top:1rem;font-size:.8125rem;color:#A9A9BC;}
+.tx-foot b{font-size:1.25rem;color:#22F0A4;font-variant-numeric:tabular-nums;}
+.tx.is-live li::after{transform:scaleY(1);}
+.tx.is-live i{background:#22F0A4;border-color:#22F0A4;}
+@media(max-width:900px){.hs-feature{grid-template-columns:minmax(0,1fr);}}
+@media(max-width:480px){.hs-feature{padding:1.25rem;}.hs-feature>div:first-child{padding:.5rem .5rem 0;}.tx{padding:1rem;}.tx dd{font-size:.8125rem;white-space:nowrap;}.tx-pair div{padding:.625rem;}}
+@media(prefers-reduced-motion:reduce){.tx-steps i,.tx-steps li::after{transition:none !important;}}
 </style>
 </head>
 <body class="light-mode">
@@ -3796,17 +3855,23 @@ body.light-mode .work{ --wc-muted:#5E5E6C; }
   </ul>
 
   <div class="hs-feature" id="hsFeature">
-    <div class="hs-eyebrow hs-eyebrow-lg">My superpower</div>
-    <h3 class="hs-super-title" id="hsSuperTitle" data-text="I bridge the gap.">I bridge the gap.</h3>
-    <p class="hs-super-sub">When nobody knows where to start, I map the problem and turn a vague brief into a clear bet. Then I keep that intent intact from stakeholder language, to dev handoff, to shipped product.</p>
-    <div class="hs-super-flow" id="hsSuperFlow">
-      <span class="hs-super-chip">Vague brief</span>
-      <span class="hs-super-arrow">&#8594;</span>
-      <span class="hs-super-chip">Stakeholder language</span>
-      <span class="hs-super-arrow">&#8594;</span>
-      <span class="hs-super-chip">Dev handoff</span>
-      <span class="hs-super-arrow">&#8594;</span>
-      <span class="hs-super-chip">Shipped product</span>
+    <div>
+      <div class="hs-eyebrow hs-eyebrow-lg">My superpower</div>
+      <h3 class="hs-super-title" id="hsSuperTitle" data-text="I bridge the gap.">I bridge the gap.</h3>
+      <p class="hs-super-sub">When nobody knows where to start, I map the problem and turn a vague brief into a clear bet. Then I keep that intent intact all the way to shipped product.</p>
+    </div>
+    <div class="tx" id="hsSuperFlow">
+      <dl class="tx-pair">
+        <div><dt>You send</dt><dd>Vague brief</dd></div>
+        <div><dt>You get</dt><dd class="tx-get">Shipped product</dd></div>
+      </dl>
+      <ol class="tx-steps">
+          <li style="--i:0"><i aria-hidden="true"></i><b>Problem mapped</b><span>Where nobody knew to start</span></li>
+          <li style="--i:1"><i aria-hidden="true"></i><b>Clear bet</b><span>Stakeholder language</span></li>
+          <li style="--i:2"><i aria-hidden="true"></i><b>Dev handoff</b><span>Same intent, now in specs</span></li>
+          <li style="--i:3"><i aria-hidden="true"></i><b>Shipped product</b><span>Delivered</span></li>
+      </ol>
+      <div class="tx-foot"><span>Lost in translation</span><b>0.00</b></div>
     </div>
   </div>
 </div>
@@ -6476,6 +6541,65 @@ document.addEventListener('DOMContentLoaded', function(){
     btn.setAttribute('aria-label',name); btn.title=name; btn.classList.toggle('is-paused',paused); sync();
   });
   new IntersectionObserver(function(e){ visible=e[0].isIntersecting; sync(); }).observe(section);
+})();
+</script>
+<script>
+/* ABOUT: experience rows open on demand; the statement lights up word by word with scroll.
+   Without JS everything stays visible. */
+(function(){
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tl=document.querySelector('.dv-timeline');
+  if(tl){
+    var HL={'SukuPay':'Send money in 2 steps','itti':'2.2M+ Muv trips in Q4','Beyond Art Group':'Marketplace 0 \u2192 1','AutoCloud':'\u221230% design time','TheFork \u00b7 TripAdvisor':'+6% CVR','Restorando':'+25% retention','Hotaru App':'3rd of 12 \u00b7 La Nave Madrid'};
+    var jobs=[].slice.call(tl.querySelectorAll('.dv-job'));
+    var all=document.createElement('button'); all.type='button'; all.className='xp-all';
+    function label(){ all.textContent=jobs.every(function(j){return j.classList.contains('is-open');})?'Collapse all':'Expand all'; }
+    function set(j,open){ j.classList.toggle('is-open',open); j.querySelector('.xp-btn').setAttribute('aria-expanded',open); }
+    jobs.forEach(function(job,i){
+      var right=job.querySelector('.dv-job-r'), role=right.querySelector('.dv-role');
+      var body=document.createElement('div'), inner=document.createElement('div');
+      body.className='xp-body'; body.id='xp'+i; inner.className='xp-in';
+      while(role.nextSibling) inner.appendChild(role.nextSibling);
+      body.appendChild(inner); right.appendChild(body);
+      var b=document.createElement('button'); b.type='button'; b.className='xp-btn'; b.setAttribute('aria-controls',body.id);
+      var t=document.createElement('span'); t.textContent=role.textContent;
+      var h=document.createElement('span'); h.className='xp-hl'; h.textContent=HL[job.querySelector('.dv-company').textContent]||'';
+      var ico=document.createElement('span'); ico.className='xp-ico'; ico.setAttribute('aria-hidden','true');
+      b.appendChild(t); b.appendChild(h); b.appendChild(ico); role.textContent=''; role.appendChild(b);
+      set(job,i===0);
+      b.addEventListener('click',function(){ set(job,!job.classList.contains('is-open')); label(); });
+    });
+    all.addEventListener('click',function(){ var open=all.textContent==='Expand all'; jobs.forEach(function(j){set(j,open);}); label(); });
+    label(); tl.parentNode.insertBefore(all,tl);
+    if('IntersectionObserver' in window){
+      tl.classList.add('xp');
+      var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-seen'); io.unobserve(e.target); } }); },{threshold:.1});
+      [].forEach.call(tl.querySelectorAll('.dv-job,.dv-group-head'),function(el){ io.observe(el); });
+    }
+  }
+  var st=document.querySelector('.dv-statement-h');
+  if(!st||still) return;
+  var words=[];
+  (function split(node){
+    [].slice.call(node.childNodes).forEach(function(c){
+      if(c.nodeType!==3){ split(c); return; }
+      var f=document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(function(w){
+        if(!w.trim()){ f.appendChild(document.createTextNode(w)); return; }
+        var s=document.createElement('span'); s.className='sw'; s.textContent=w; words.push(s); f.appendChild(s);
+      });
+      node.replaceChild(f,c);
+    });
+  })(st);
+  function paint(){
+    var r=st.getBoundingClientRect(); if(!r.height) return;
+    var h=window.innerHeight, p=(h*.92-r.top)/(h*.45);
+    words.forEach(function(w,i){ w.style.opacity=i<p*words.length?1:.18; });
+  }
+  window.addEventListener('scroll',paint,{passive:true});
+  window.addEventListener('resize',paint);
+  if('IntersectionObserver' in window) new IntersectionObserver(paint).observe(st);
+  paint();
 })();
 </script>
 </body></html>

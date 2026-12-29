@@ -1,6 +1,8 @@
 # Paula Elffman — Portfolio OS · Design Bible
 
-*Última actualización: 25 de diciembre de 2026. **Home: carousel por pasos, gradientes suaves y sección Industries.** El carousel avanza de a una card con un movimiento elástico y se sigue pudiendo arrastrar; los gradientes de los costados son más suaves; las industrias vuelven como sección propia al final de la home, y la franja suma Beyond Art Group. Ver "Carousel por pasos, gradientes e Industries (25 de diciembre de 2026)".*
+*Última actualización: 29 de diciembre de 2026. **About: experiencia plegable y motion de scroll.** En `index.html`, Experience pasa a filas que se abren al tocarlas y el statement se enciende palabra por palabra al scrollear. Pendiente de aprobación de Paula. Ver "About: experiencia plegable y motion de scroll" al final.*
+
+*Última actualización previa: 25 de diciembre de 2026. **Home: carousel por pasos, gradientes suaves y sección Industries.** El carousel avanza de a una card con un movimiento elástico y se sigue pudiendo arrastrar; los gradientes de los costados son más suaves; las industrias vuelven como sección propia al final de la home, y la franja suma Beyond Art Group. Ver "Carousel por pasos, gradientes e Industries (25 de diciembre de 2026)".*
 
 *Última actualización previa: 24 de diciembre de 2026. **Home: franja "Where I've designed" y dock nuevo.** En `index.html`, el marquee de industrias se reemplazó por una franja fija con las empresas, y el dock pasó a ser un tab bar con íconos y píldora elástica, portado de uilibrary.dev. Los docks de los cases todavía son los anteriores. Ver "Franja Where I've designed y dock tab bar (24 de diciembre de 2026)".*
 
@@ -3792,3 +3794,36 @@ En Experience decía incubadora "La Nube". Es **La Nave Madrid** (programa de ac
 - **Hover:** la fila frena, la palabra se pone en `--accent` y las demás se apagan.
 - **Accesibilidad:** botón de pausa solo ícono (con `aria-label`, área de 44px), lista oculta para lectores de pantalla, y lista quieta con `prefers-reduced-motion`.
 
+---
+
+## About: experiencia plegable y motion de scroll (29 de diciembre de 2026)
+
+*🟡 Aplicado en `index.html`. Falta que Paula lo revise y lo publique.*
+
+**Pedido:** el About quedaba largo. Referencias de motion que le gustaron: `colir.space/#templates` y `animos.app`. No se pudieron ver las animaciones (colir no permite acceso automático; de animos solo se leyó el texto, y exporta video MP4/WebM, no efectos web). Lo aplicado es propuesta propia.
+
+### Experience: filas plegables
+
+- Cada `.dv-job` muestra período, empresa, rol y un dato destacado (`.xp-hl`). La descripción y los `.dv-facts` se abren al tocar la fila.
+- SukuPay arranca abierto; el resto, cerrado. Botón "Expand all" / "Collapse all" (`.xp-all`).
+- La nota "Acquired by TheFork · TripAdvisor (2019)" y el encabezado de "7 years" quedan siempre visibles.
+- **Datos destacados** (objeto `HL` en el script, por nombre de empresa; si cambia un nombre hay que cambiarlo ahí): SukuPay "Send money in 2 steps", itti "2.2M+ Muv trips in Q4", Beyond Art Group "Marketplace 0 → 1", AutoCloud "−30% design time", TheFork "+6% CVR", Restorando "+25% retention", Hotaru "3rd of 12 · La Nave Madrid".
+- El HTML de cada empleo no cambió: el script arma las filas. Sin JavaScript se ve todo abierto.
+
+### Motion de scroll
+
+- Las filas entran con fade y subida de 24px.
+- `.dv-statement-h` se enciende palabra por palabra (`.sw`, de 0.18 a 1 de opacidad) según el scroll.
+- Con `prefers-reduced-motion` no hay entradas ni encendido.
+
+### Medidas
+
+| Largo | Antes | Ahora |
+|---|---|---|
+| About desktop (1280px) | 5806px | 5153px |
+| About mobile (390px) | 8520px | 7099px |
+| Experience mobile | 3782px | 2362px |
+
+**Probado:** 1280px y 390px, clic en fila, Expand/Collapse all y encendido de la frase. Sin las fuentes de Google ni prueba en celular físico.
+
+**Pendiente posible:** compactar Core strengths (936px desktop, 1385px mobile) y la tarjeta "My superpower".
