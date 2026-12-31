@@ -3919,9 +3919,10 @@ La cadena publicada no coincide con el orden de la home (ya venía de antes). Pa
 
 ### Imágenes nuevas (en `fancymonas-images/`)
 
-`d-home`, `d-head-pink`, `d-head-teal`, `d-head-yellow`, `d-shop3`, `d-shop5`, `d-artwork`, `d-cart`, `nfc-frame`, `nfc-hola`, `nfc-mona`, `nfc-menu`, `nfc-cert` (todas `.webp`).
+`d-home`, `d-head-pink`, `d-head-teal`, `d-head-yellow`, `d-shop3`, `d-shop5`, `d-artwork`, `d-cart`, `nfc-frame-1942`, `nfc-hola`, `nfc-mona`, `nfc-menu`, `nfc-cert` (todas `.webp`).
 
 - **Datos personales:** el mail de Paula en la página de obra se cambió por "maria@...". El resumen de compra desktop no se usó porque muestra nombre, mail y dirección.
-- **Retoques:** en `d-artwork` se quitó un bloque vacío del diseño; en `nfc-cert`, un texto suelto que se veía detrás de una pregunta; en `nfc-frame`, las líneas de las etiquetas.
+- **Retoques:** en `d-artwork` se quitó un bloque vacío del diseño; en `nfc-cert`, un texto suelto que se veía detrás de una pregunta; en `nfc-frame-1942`, las líneas de las etiquetas.
+- **La obra enmarcada es la misma que se abre en el teléfono** (pedido de Paula): el marco lleva la mona violeta y dice # 1942. El original del diseño era la # 29, rosa.
 - **No se usó** la página Proyecto: todavía tiene los textos "video 1440 x 1024" y "jitter.video".
 - **Datos del case:** "Surfaces designed" pasa de 4 a 5 y el rol suma "NFC landing".
