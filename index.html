@@ -3297,34 +3297,31 @@ body.light-mode .work{ --wc-muted:#5E5E6C; }
   .xp-body,.is-open .xp-body,.xp-ico::after{transition:none;}
 }
 
-/* ===== MY SUPERPOWER as a live transfer (Dec 2026). Always dark, both site modes. ===== */
-.hs-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:2.5rem 4rem;align-items:center;max-width:1100px;border:0;background:radial-gradient(70% 90% at 100% 0%,rgba(34,240,164,.16),transparent 70%),#131319;}
+/* ===== MY SUPERPOWER with a progress line (Dec 2026). Always dark, both site modes. ===== */
+.hs-feature{display:block;max-width:1100px;border:0;background:#131319;}
 .hs-feature .hs-eyebrow{color:#A9A9BC;}
 .hs-feature .hs-super-title{color:#F4F4F6;}
-.hs-feature .hs-super-sub{color:#B9B9C8;margin:0;}
+.hs-feature .hs-super-sub{color:#B9B9C8;margin:0;max-width:38rem;}
 .hs-feature .hs-scramble-char{color:#22F0A4;}
-.tx{font-family:'Geist',sans-serif;background:#1C1C25;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:1.5rem;color:#F4F4F6;box-shadow:0 30px 60px -30px rgba(0,0,0,.8);}
-.tx-pair{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;}
-.tx-pair div{background:rgba(255,255,255,.05);border-radius:12px;padding:.75rem .875rem;}
-.tx dt{font-size:.75rem;color:#A9A9BC;margin-bottom:.25rem;}
-.tx dd{font-size:1rem;font-weight:700;letter-spacing:-.02em;}
-.tx dd.tx-get{color:#22F0A4;}
-.tx-steps{list-style:none;margin:1.25rem 0;padding:0;}
-.tx-steps li{position:relative;padding:0 0 1.125rem 2.25rem;}
-.tx-steps li:last-child{padding-bottom:0;}
-.tx-steps li:not(:last-child)::before,.tx-steps li:not(:last-child)::after{content:'';position:absolute;left:9px;top:22px;bottom:2px;width:2px;background:rgba(255,255,255,.12);}
-.tx-steps li:not(:last-child)::after{background:#22F0A4;transform:scaleY(0);transform-origin:top;transition:transform .45s linear calc(var(--i)*.55s + .2s);}
-.tx-steps i{position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.2);transition:background-color .25s ease calc(var(--i)*.55s),border-color .25s ease calc(var(--i)*.55s);}
-.tx-steps i::after{content:'';position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #131319;border-width:0 2px 2px 0;transform:rotate(45deg);}
-.tx-steps b{display:block;font-size:.9375rem;font-weight:600;line-height:20px;}
-.tx-steps span{display:block;font-size:.8125rem;color:#A9A9BC;margin-top:.125rem;}
-.tx-foot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed rgba(255,255,255,.16);padding-top:1rem;font-size:.8125rem;color:#A9A9BC;}
-.tx-foot b{font-size:1.25rem;color:#22F0A4;font-variant-numeric:tabular-nums;}
-.tx.is-live li::after{transform:scaleY(1);}
-.tx.is-live i{background:#22F0A4;border-color:#22F0A4;}
-@media(max-width:900px){.hs-feature{grid-template-columns:minmax(0,1fr);}}
-@media(max-width:480px){.hs-feature{padding:1.25rem;}.hs-feature>div:first-child{padding:.5rem .5rem 0;}.tx{padding:1rem;}.tx dd{font-size:.8125rem;white-space:nowrap;}.tx-pair div{padding:.625rem;}}
-@media(prefers-reduced-motion:reduce){.tx-steps i,.tx-steps li::after{transition:none !important;}}
+.pl{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;font-family:'Geist',sans-serif;}
+.pl::before,.pl::after{content:'';position:absolute;left:6px;top:5px;width:75%;height:2px;background:rgba(255,255,255,.14);}
+.pl::after{background:#22F0A4;transform:scaleX(0);transform-origin:left;transition:transform 1.8s linear .3s;}
+.pl li{position:relative;z-index:1;padding-right:.75rem;}
+.pl i{display:block;width:12px;height:12px;border-radius:50%;background:#3A3A46;transition:background-color .25s ease calc(var(--i)*.6s + .3s),box-shadow .25s ease calc(var(--i)*.6s + .3s);}
+.pl span{display:block;margin-top:.875rem;font-size:.875rem;font-weight:500;color:#8E8EA2;transition:color .25s ease calc(var(--i)*.6s + .3s);}
+.pl.is-live::after{transform:scaleX(1);}
+.pl.is-live i{background:#22F0A4;box-shadow:0 0 0 4px rgba(34,240,164,.18);}
+.pl.is-live span{color:#F4F4F6;}
+@media(prefers-reduced-motion:reduce){.pl::after,.pl i,.pl span{transition:none !important;}}
+@media(max-width:600px){
+  .hs-feature{padding:1.5rem;}
+  .pl{grid-template-columns:1fr;gap:1.25rem;margin-top:2rem;}
+  .pl::before,.pl::after{left:5px;top:10px;width:2px;height:calc(100% - 20px);}
+  .pl::after{transform:scaleY(0);transform-origin:top;}
+  .pl.is-live::after{transform:scaleY(1);}
+  .pl li{display:flex;align-items:center;gap:1rem;}
+  .pl span{margin:0;}
+}
 </style>
 </head>
 <body class="light-mode">
@@ -3847,19 +3844,12 @@ body.light-mode .work{ --wc-muted:#5E5E6C; }
       <h3 class="hs-super-title" id="hsSuperTitle" data-text="I bridge the gap.">I bridge the gap.</h3>
       <p class="hs-super-sub">When nobody knows where to start, I map the problem and turn a vague brief into a clear bet. Then I keep that intent intact all the way to shipped product.</p>
     </div>
-    <div class="tx" id="hsSuperFlow">
-      <dl class="tx-pair">
-        <div><dt>You send</dt><dd>Vague brief</dd></div>
-        <div><dt>You get</dt><dd class="tx-get">Shipped product</dd></div>
-      </dl>
-      <ol class="tx-steps">
-          <li style="--i:0"><i aria-hidden="true"></i><b>Problem mapped</b><span>Where nobody knew to start</span></li>
-          <li style="--i:1"><i aria-hidden="true"></i><b>Clear bet</b><span>Stakeholder language</span></li>
-          <li style="--i:2"><i aria-hidden="true"></i><b>Dev handoff</b><span>Same intent, now in specs</span></li>
-          <li style="--i:3"><i aria-hidden="true"></i><b>Shipped product</b><span>Delivered</span></li>
-      </ol>
-      <div class="tx-foot"><span>Lost in translation</span><b>0.00</b></div>
-    </div>
+    <ol class="pl" id="hsSuperFlow">
+      <li style="--i:0"><i aria-hidden="true"></i><span>Vague brief</span></li>
+      <li style="--i:1"><i aria-hidden="true"></i><span>Stakeholder language</span></li>
+      <li style="--i:2"><i aria-hidden="true"></i><span>Dev handoff</span></li>
+      <li style="--i:3"><i aria-hidden="true"></i><span>Shipped product</span></li>
+    </ol>
   </div>
 </div>
 
