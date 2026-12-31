@@ -497,6 +497,20 @@ html body .back-nav .back-nav-title,html body .back-nav .back-nav-right,html bod
   .nfc-frame,.nfc .ph,.nfc .sc img,.fd-cyc img,.nfc-steps span,.nfc-steps button{transition:none;}
   .nfc-tag::before,.nfc-tag::after{animation:none;}
 }
+
+/* INTRO VIDEO (Dec 2026): replaces the three phones; loops without sound, on the same gradient */
+.iv{position:relative;width:min(760px,100%,calc(100vh - 270px));min-width:min(100%,460px);}
+.iv video{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:28px;background:#0D0D0D;box-shadow:0 2px 6px rgba(0,0,0,.08),0 40px 90px -20px rgba(13,13,13,.45);}
+.iv-ctl{position:absolute;right:16px;top:16px;display:flex;gap:8px;}
+.iv-ctl button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;border:0;border-radius:100px;background:rgba(13,13,13,.72);color:#fff;cursor:pointer;}
+.iv-ctl button:hover{background:#0D0D0D;}
+.iv-ctl button:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+.iv-ctl svg{width:20px;height:20px;}
+.iv .i-pause,.iv.playing .i-play{display:none;}.iv.playing .i-pause{display:inline;}
+.iv.no-video .iv-ctl{display:none;}
+@media(max-width:900px){.fm-intro-v{padding:2.5rem 20px 3rem;}.iv video{border-radius:20px;}.iv-ctl{right:12px;top:12px;}}
+/* checkout: the four phones a little smaller */
+@media(min-width:901px){.fm-row .ph{width:min(100%,250px);}.fm-row figcaption{max-width:250px;}}
 </style>
 </head>
 <body>
@@ -525,11 +539,14 @@ html body .back-nav .back-nav-title,html body .back-nav .back-nav-right,html bod
     <div class="cm-row"><div class="cm-label">Platform</div><div class="cm-val">fancymonas.io</div></div>
   </div>
 </div>
-<!-- ══════════ SHOWCASE ══════════ -->
-<div class="fm-hero">
-  <div class="ph side l" ><div class="sc"><img src="fancymonas-images/m-grid3.webp" alt="Shop grid with the collection"></div></div>
-  <div class="ph main" ><div class="sc"><img src="fancymonas-images/m-home.webp" alt="Fancy Monas home"></div></div>
-  <div class="ph side r" ><div class="sc"><img src="fancymonas-images/m-favs.webp" alt="Favorites sheet"></div></div>
+<!-- ══════════ INTRO VIDEO ══════════ -->
+<div class="fm-hero fm-intro-v">
+  <div class="iv">
+    <video id="fm-intro" muted loop disablepictureinpicture playsinline preload="metadata" width="1080" height="1080" poster="fancymonas-images/fancymonas-intro-poster.webp" aria-label="Fancy Monas intro: 1,942 works of art, one of them framed on a wall. Its code is scanned and the landing opens with Hola."><source src="fancymonas-images/fancymonas-intro.mp4" type="video/mp4"></video>
+    <div class="iv-ctl">
+      <button type="button" id="iv-play" aria-label="Play video"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
 </div>
 
 <!-- ══════════════════════════════════════════
@@ -979,6 +996,19 @@ body.dark-mode #portfolio-dock .icon-sun{display:inline;}
   btns.forEach(function(b,k){b.addEventListener('click',function(){clearInterval(timer);show(k);});});
   show(0);
   if(!still) timer=setInterval(function(){show((i+1)%3);},2200);
+})();
+</script>
+<script id="fm-intro-js">
+(function(){
+  var v=document.getElementById('fm-intro'),box=v.parentNode,play=document.getElementById('iv-play');
+  var held=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function sync(){var on=!v.paused;box.classList.toggle('playing',on);play.setAttribute('aria-label',on?'Pause video':'Play video');}
+  function go(){var p=v.play();if(p)p.catch(function(){});}
+  v.addEventListener('play',sync);v.addEventListener('pause',sync);
+  v.querySelector('source').addEventListener('error',function(){box.classList.add('no-video');});
+  play.addEventListener('click',function(){held=!v.paused;if(held)v.pause();else go();});
+  /* plays only while it is on screen */
+  new IntersectionObserver(function(e){if(!e[0].isIntersecting)v.pause();else if(!held)go();},{threshold:.25}).observe(v);
 })();
 </script>
 <script id="fm-desktop-nfc-js">

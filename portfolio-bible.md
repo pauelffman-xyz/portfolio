@@ -3926,3 +3926,11 @@ La cadena publicada no coincide con el orden de la home (ya venía de antes). Pa
 - **La obra enmarcada es la misma que se abre en el teléfono** (pedido de Paula): el marco lleva la mona violeta y dice # 1942. El original del diseño era la # 29, rosa.
 - **No se usó** la página Proyecto: todavía tiene los textos "video 1440 x 1024" y "jitter.video".
 - **Datos del case:** "Surfaces designed" pasa de 4 a 5 y el rol suma "NFC landing".
+
+### Apertura con video y checkout más chico (31 de diciembre de 2026)
+
+- **Apertura:** el video "The piece that says hola" reemplaza a los tres teléfonos, sobre el mismo degradé (`.fm-intro-v`, `.iv`). Es cuadrado, dura 28 s, va sin sonido y en loop, y solo corre mientras se ve. Tiene un botón de pausa.
+- **Archivos en `fancymonas-images/`:** `fancymonas-intro.mp4` (se exporta desde Motion) y `fancymonas-intro-poster.webp` (se ve mientras carga, o si falta el video).
+- **El video original** está en https://claude.ai/artifact/64ZUAFaok41sSe91ATLspQ. Cierra con "Fancy Monas", sin nombre ni rol (pedido de Paula).
+- **`prefers-reduced-motion`:** no arranca solo; queda el botón de play.
+- **Checkout:** los cuatro teléfonos de `.fm-row` miden 250px como máximo en desktop (antes, unos 304px a 1440px de ancho).
