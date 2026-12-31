@@ -1,6 +1,8 @@
 # Paula Elffman — Portfolio OS · Design Bible
 
-*Última actualización: 29 de diciembre de 2026. **About: experiencia plegable y motion de scroll.** En `index.html`, Experience pasa a filas que se abren al tocarlas y el statement se enciende palabra por palabra al scrollear. Pendiente de aprobación de Paula. Ver "About: experiencia plegable y motion de scroll" al final.*
+*Última actualización: 31 de diciembre de 2026. **Home: card de hotaru animada y más arriba.** La card usa la animación de escaneo del case, en CSS, y pasa al lugar de smartpass (sexta en More work); smartpass baja al lugar que tenía hotaru. Pendiente de aprobación de Paula. Ver "Home: card de hotaru animada (31 de diciembre de 2026)" al final.*
+
+*Última actualización previa: 29 de diciembre de 2026. **About: experiencia plegable y motion de scroll.** En `index.html`, Experience pasa a filas que se abren al tocarlas y el statement se enciende palabra por palabra al scrollear. Pendiente de aprobación de Paula. Ver "About: experiencia plegable y motion de scroll" al final.*
 
 *Última actualización previa: 25 de diciembre de 2026. **Home: carousel por pasos, gradientes suaves y sección Industries.** El carousel avanza de a una card con un movimiento elástico y se sigue pudiendo arrastrar; los gradientes de los costados son más suaves; las industrias vuelven como sección propia al final de la home, y la franja suma Beyond Art Group. Ver "Carousel por pasos, gradientes e Industries (25 de diciembre de 2026)".*
 
@@ -3827,3 +3829,45 @@ En Experience decía incubadora "La Nube". Es **La Nave Madrid** (programa de ac
 **Probado:** 1280px y 390px, clic en fila, Expand/Collapse all y encendido de la frase. Sin las fuentes de Google ni prueba en celular físico.
 
 **Pendiente posible:** compactar Core strengths (936px desktop, 1385px mobile) y la tarjeta "My superpower".
+
+---
+
+## Home: card de hotaru animada (31 de diciembre de 2026)
+
+*🟡 Aplicado en `index.html`. Falta que Paula lo revise y lo publique.*
+
+**Pedido:** llevar a la card de la home la animación de "The experience" del case, y poner hotaru en el lugar de smartpass.
+
+### Orden de More work
+
+vendor tool, sukupay home, hugo, monchis home experience, monchis drivers, **hotaru**, thefork onboarding, thefork reviews, fancy monas, memorable, foody, **smartpass**, everyone. Siguen siendo 13.
+
+### Cover `.wc-cover--hotaru`
+
+- Reemplaza a `assets/hotaru.jpg` en la card. El archivo queda en `assets/`.
+- **Loop de 9 s, solo CSS:** (1) "01 · Scan / First, look at the camera.": la luz recorre la cara dos veces. (2) El punto baja por el hilo de luz. (3) "02 · Analysis / Then it names the feeling.": aparece la pantalla de resultado. Vuelve al inicio.
+- **Mismo material que el case:** textos, colores (`#E8C27E`, `#17130F`), haz de luz (28% a 70% de la pantalla) y las capturas `hotaru-images/screens/selfie.webp` y `result.webp`. Si se cambian esas capturas, cambia también la card.
+- **Escala:** container queries (`cqw`), como la card de sukupay new experience.
+- **Colores fijos** en modo claro y oscuro.
+- **`prefers-reduced-motion`:** queda quieta en el paso 1, con la luz sobre la cara.
+- Rubro, nombre y línea no cambiaron.
+
+### Pendiente: Next case
+
+La cadena publicada no coincide con el orden de la home (ya venía de antes). Para que siga el orden actual de More work:
+
+| Case | Hoy lleva a | Debería llevar a |
+| --- | --- | --- |
+| `sukupay-case.html` | monchis home experience | hugo |
+| `hugo-case.html` | smartpass | monchis home experience |
+| `monchis-case.html` | vendor tool | monchis drivers |
+| `monchis-drivers-case.html` | fancy monas | hotaru |
+| `hotaru-case.html` | everyone | thefork onboarding |
+| `thefork-shortlist-case.html` | memorable | thefork reviews |
+| `thefork-reviews-case.html` | hotaru | fancy monas |
+| `fancymonas-case.html` | thefork onboarding | memorable |
+| `foody-case.html` | thefork reviews | smartpass |
+| `smartpass-case.html` | monchis drivers | everyone |
+| `everyone-case.html` | muv | belo |
+
+`memorable-case.html` (lleva a foody) ya está bien.
