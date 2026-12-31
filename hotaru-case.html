@@ -412,6 +412,64 @@ html body .back-nav .back-btn{color:var(--nav-ink);} /* the back link takes the 
 @media(max-width:900px){.jr-cards{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:768px){.jr{padding:72px 20px;}.jr-head h2{font-size:2.125rem;}.jr-step{padding-left:2rem;}.jr-cards{gap:1rem;}.jr-frame{border-radius:22px;border-width:4px;}}
 </style>
+<style id="hotaru-data">
+.hx-title{font-size:clamp(2rem,4vw,3.25rem);font-weight:800;letter-spacing:-.04em;line-height:1.06;margin-bottom:1.5rem;}
+.rs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:3rem;}
+.rs-item,.cj-col{background:var(--card);border-radius:16px;box-shadow:var(--sh-card);}
+.rs-item{padding:1.75rem;}
+.rs-item b{display:block;font-size:clamp(2.5rem,4.5vw,4rem);font-weight:800;letter-spacing:-.05em;line-height:1;margin-bottom:.75rem;}
+.rs-item span,.rs-insights p{font-size:.9375rem;line-height:1.55;color:var(--ash);}
+.rs-insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin-top:2.5rem;}
+.rs-insights p{border-top:2px solid var(--gold);padding-top:1rem;}
+.rs-insights b{color:var(--paper);font-weight:600;}
+.cj-curve{position:relative;height:180px;margin:3rem 0 1.5rem;}
+.cj-draw,.cj-draw svg{width:100%;height:100%;display:block;}
+.cj-draw{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s var(--ease) .2s;}
+.cj-curve.in-view .cj-draw{clip-path:inset(0 0 0 0);}
+.cj-curve i{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:var(--card);box-shadow:var(--sh-card);display:grid;place-items:center;font-style:normal;font-size:1.5rem;}
+.cj-grid{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;}
+.cj-col{padding:1.75rem;display:flex;flex-direction:column;}
+.cj-when,.cj-col dt,.cj-opp span{font-size:.8125rem;font-weight:500;color:#7F5D29;}
+body.dark-mode :is(.cj-when,.cj-col dt){color:var(--gold);}
+.cj-col h3{font-size:1.75rem;font-weight:800;letter-spacing:-.03em;margin:.5rem 0;}
+.cj-day{font-size:.9375rem;line-height:1.6;color:var(--ash);min-height:4.8em;}
+.cj-chips{list-style:none;display:flex;flex-wrap:wrap;gap:.375rem;margin:1.25rem 0;}
+.cj-chips li{font-size:.75rem;font-weight:500;padding:.375rem .75rem;border-radius:100px;background:var(--bg2);}
+.cj-col dl{margin-bottom:1.5rem;}
+.cj-col dd{font-size:.875rem;line-height:1.55;margin:.25rem 0 1rem;}
+.cj-opp{margin-top:auto;background:#2B2318;color:#F6F1E6;border-radius:12px;padding:1.25rem;font-size:.9375rem;line-height:1.5;}
+.cj-opp span{display:block;color:#E8C27E;margin-bottom:.375rem;}
+@media(max-width:900px){.rs-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.rs-insights,.cj-grid{grid-template-columns:1fr;}.rs-insights{gap:1.25rem;}.cj-curve{display:none;}.cj-grid{margin-top:2.5rem;}.cj-day{min-height:0;}}
+@media(prefers-reduced-motion:reduce){.cj-draw{clip-path:none;transition:none;}}
+.rs-who{margin-top:2.5rem;font-size:1.25rem;line-height:1.5;max-width:640px;}
+.rs-who span{display:block;font-size:.8125rem;color:var(--ash);}
+.tr-awards,.tr-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:3rem;}
+.tr-awards em{font-style:normal;font-size:.8125rem;font-weight:500;color:#7F5D29;}
+body.dark-mode .tr-awards em{color:var(--gold);}
+.tr-awards h3{font-size:1.375rem;font-weight:800;letter-spacing:-.025em;line-height:1.2;margin:.5rem 0;}
+.tr-nums{margin-top:2.5rem;}
+.tr-nums div{border-top:2px solid var(--gold);padding-top:1rem;}
+.tr-nums b{display:block;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:800;letter-spacing:-.05em;line-height:1;}
+.tr-nums span{font-size:.9375rem;color:var(--ash);}
+.tr-split{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;margin-top:4rem;}
+.tr-h{font-size:.875rem;font-weight:600;margin-bottom:1rem;}
+.tr-mkt{display:grid;gap:.5rem;}
+.tr-mkt div{width:max(var(--w),15rem);max-width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--bg3);border-radius:10px;padding:.875rem 1.125rem;}
+.tr-mkt dt{font-size:.8125rem;line-height:1.4;}
+.tr-mkt dd{font-size:1.375rem;font-weight:800;letter-spacing:-.03em;}
+@media(max-width:768px){.tr-awards,.tr-split{grid-template-columns:1fr;}.tr-nums{gap:.75rem;}.tr-mkt div{width:100%;}}
+.persona-solo{margin-top:1.5rem;}
+.persona-solo .ov-body,.persona-solo .persona-quote{max-width:820px;}
+.section.ps-top{padding-bottom:0;}
+.section.section.cj-joined{padding-top:3.5rem;border-top:0;}
+.cj-joined .eyebrow{display:none;}
+.cj-joined .cj-curve{margin-top:.5rem;}
+.closing{margin:0;padding:0 0 var(--sec,0);}
+.closing img{display:block;width:100%;height:auto;}
+.section .callout{background:#2B2318!important;}
+body.dark-mode .section .callout{border:1px solid rgba(232,194,129,.22);}
+.section .callout .co-lbl,.section .callout [class^="co-s"]:not(.co-stats) div:last-child{color:rgba(255,255,255,.68);}
+</style>
 </head>
 <body>
 <div id="wipe-overlay"></div>
@@ -434,7 +492,7 @@ html body .back-nav .back-btn{color:var(--nav-ink);} /* the back link takes the 
   </div>
   <div class="cover-meta">
     <div class="cm-row"><div class="cm-label">Team</div><div class="cm-val">Maialen Zapirain, Paula Elffman, Maria Gabriela Laurentin</div></div>
-    <div class="cm-row"><div class="cm-label">Role</div><div class="cm-val">UX Research & UI Design</div></div>
+    <div class="cm-row"><div class="cm-label">Role</div><div class="cm-val">Co-founder · Head of Design (UX / UI)</div></div>
     <div class="cm-row"><div class="cm-label">Origin</div><div class="cm-val">UXER School Spain mentorship</div></div>
     <div class="cm-row"><div class="cm-label">After</div><div class="cm-val">Accelerator program · La Nave Madrid</div></div>
   </div>
@@ -446,7 +504,7 @@ html body .back-nav .back-btn{color:var(--nav-ink);} /* the back link takes the 
   <header class="jr-head">
     <p class="jr-kicker">The experience</p>
     <h2 id="jr-title">It reads how you feel.<br><span>Then it lights the way.</span></h2>
-    <p>Follow María from the first face scan to her first activity.</p>
+    <p>Follow María from the first face scan to her first activity, as designed in our clickable prototype.</p>
   </header>
   <div class="jr-body">
     <ol class="jr-steps">
@@ -500,7 +558,7 @@ html body .back-nav .back-btn{color:var(--nav-ink);} /* the back link takes the 
       <p class="ov-body">Hotaru was born during a UXER School Spain mentorship in 2020, in the middle of the pandemic lockdown. As a team we framed several problems around "isolation and reconnection" and voted for the one that spoke to us most.<br><br>We found that <strong>we had the technology to keep us company, but we didn't know how to use it to connect with ourselves.</strong><br><br>How might we use technology in the right way to connect with ourselves?</p>
     </div>
     <div class="stats-col">
-      <div class="stat-item"><div class="stat-val">3</div><div class="stat-lbl">Design team members</div></div>
+      <div class="stat-item"><div class="stat-val">3</div><div class="stat-lbl">Co-founders</div></div>
       <div class="stat-item"><div class="stat-val">37–55</div><div class="stat-lbl">Age range of the defined target</div></div>
       <div class="stat-item"><div class="stat-val">3</div><div class="stat-lbl">Prioritized How Might We questions</div></div>
       <div class="stat-item"><div class="stat-val">4</div><div class="stat-lbl">Double Diamond stages</div></div>
@@ -551,15 +609,31 @@ html body .back-nav .back-btn{color:var(--nav-ink);} /* the back link takes the 
   </div>
 </div>
 
+<!-- ══════════ RESEARCH IN NUMBERS ══════════ -->
+<div class="section">
+  <div class="eyebrow">Research · Lockdown 2020</div>
+  <h2 class="hx-title">We had the technology.<br><span class="gold">We didn't know how to feel with it.</span></h2>
+  <p class="ov-body" style="max-width:640px;">Two online surveys, with 109 and 166 responses, mostly from Argentina and Spain, plus user interviews and conversations with specialists.</p>
+  <div class="rs-grid">
+    <div class="rs-item"><b>78%</b><span>used technology more than 6 hours a day</span></div>
+    <div class="rs-item"><b>38%</b><span>went through mixed feelings such as anxiety, boredom or distress</span></div>
+    <div class="rs-item"><b>87%</b><span>were in touch with their family every day</span></div>
+    <div class="rs-item"><b>65%</b><span>set aside time to eat healthy</span></div>
+    </div>
+  <p class="rs-who"><b>1 in 4 people</b> will be affected by a mental disorder at some point in their lives. <span>WHO, cited in our pitch deck</span></p>
+  <div class="rs-insights">
+    <p><b>People knew they needed to manage their emotions.</b> They didn't know how.</p>
+    <p><b>Losing control brought uncertainty and fear,</b> and with them, self-doubt.</p>
+    <p><b>Parents were short on time,</b> juggling remote work, children and home.</p>
+  </div>
+</div>
+
 <!-- ══════════════════════════════════════════
      SECTION 03 — RESEARCH: USER PERSONA
 ══════════════════════════════════════════ -->
-<div class="section">
+<div class="section ps-top">
   <div class="eyebrow">Research · User persona</div>
-  <div class="persona-grid">
-    <div class="img-frame">
-      <img src="hotaru-images/hotaru-persona.png" alt="User persona: María Gómez Martín">
-    </div>
+  <div class="persona-solo">
     <div>
       <div class="ov-title" style="font-size:clamp(2rem,3vw,3rem);margin-bottom:1rem;">María Gómez Martín, <span class="gold">45</span></div>
       <p class="ov-body">Looking at patterns in the interviews and the data we gathered, we reached a key insight: <strong>women aged 37 to 55, with children, were going through the most pronounced emotional loop</strong>, and that was where we had the biggest opportunity to make an impact.</p>
@@ -600,20 +674,42 @@ html body .back-nav .back-btn{color:var(--nav-ink);} /* the back link takes the 
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════
-     SECTION 04 — CUSTOMER JOURNEY MAP
-══════════════════════════════════════════ -->
-<div class="section">
+<!-- ══════════ CUSTOMER JOURNEY ══════════ -->
+<div class="section cj-joined">
   <div class="eyebrow">Customer journey map</div>
-  <div class="section-label">
-    <div class="sl-text">From uncertainty to confidence</div>
-    <div class="sl-line"></div>
-    <div class="sl-text">Morning · Afternoon · Night</div>
+  <h2 class="hx-title">María's day,<br><span class="gold">from uncertainty to confidence.</span></h2>
+  <div class="cj-curve reveal" aria-hidden="true">
+    <div class="cj-draw">
+      <svg viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 140C70 158 130 162 200 160C350 156 450 125 600 92C760 56 870 42 1000 40C1090 38 1150 34 1200 30" fill="none" stroke="var(--gold)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+    </div>
+    <i style="left:16.66%;top:80%">😟</i><i style="left:50%;top:46%">🙂</i><i style="left:83.33%;top:20%">😄</i>
   </div>
-  <p class="ov-body" style="max-width:760px;margin-bottom:2rem;">We mapped María's full day, crossing her activities with three phases: <strong>before downloading the app</strong>, <strong>while using it</strong> and <strong>after</strong>. The emotional arc is telling. It starts in worry and uncertainty. While she uses the app, the excitement of planning a healthier life appears. Afterwards come confidence and appreciation for what she has. That emotional arc became the heart of Hotaru's value proposition.</p>
-  <div class="img-frame">
-    <img src="hotaru-images/hotaru-journey.png" alt="María's customer journey map">
-  </div>
+  <ol class="cj-grid">
+    <li class="cj-col">
+      <p class="cj-when">Morning · Before Hotaru</p>
+      <h3>Overloaded</h3>
+      <p class="cj-day">Breakfast with the news, organising the home and the kids, then emails and calls.</p>
+      <ul class="cj-chips" aria-label="Feelings"><li>Worried</li><li>Uncertain</li><li>Lost</li></ul>
+      <dl><dt>Needs</dt><dd>Manage her emotions, accept the situation and move forward.</dd><dt>Friction</dt><dd>She has no time for herself.</dd></dl>
+      <div class="cj-opp"><span>Hotaru's move</span>Read how she feels and help her build a new habit.</div>
+    </li>
+    <li class="cj-col">
+      <p class="cj-when">Afternoon · Using Hotaru</p>
+      <h3>Hopeful</h3>
+      <p class="cj-day">Keeps working, with reduced hours, and finds a moment to get some air.</p>
+      <ul class="cj-chips" aria-label="Feelings"><li>Curious</li><li>Excited</li><li>Optimistic</li></ul>
+      <dl><dt>Needs</dt><dd>Organise her routine and her spaces. Feel well to be there for her family.</dd><dt>Friction</dt><dd>Trust has to be earned.</dd></dl>
+      <div class="cj-opp"><span>Hotaru's move</span>Suggest small activities: yoga, cooking, reading, a garden.</div>
+    </li>
+    <li class="cj-col">
+      <p class="cj-when">Night · After</p>
+      <h3>Confident</h3>
+      <p class="cj-day">Family dinner, washing up together, a series with her husband and bed.</p>
+      <ul class="cj-chips" aria-label="Feelings"><li>Empowered</li><li>Aware</li><li>Accompanied</li></ul>
+      <dl><dt>Needs</dt><dd>Keep the routine that works for her.</dd><dt>Friction</dt><dd>A habit is easy to drop.</dd></dl>
+      <div class="cj-opp"><span>Hotaru's move</span>Show progress and save what makes her happy.</div>
+    </li>
+  </ol>
 </div>
 
 <!-- ══════════════════════════════════════════
@@ -639,37 +735,36 @@ html body .back-nav .back-btn{color:var(--nav-ink);} /* the back link takes the 
       <div class="dec-d">How might we turn technology into an ally for personal growth?</div>
     </div>
   </div>
+  <p class="ov-body" style="max-width:760px;margin-top:2rem;">Working within the double diamond framework, we took the three questions into a team <strong>Crazy Eights</strong> session. It gave us the first flow: biometric scan, mood for the day, reports, recommended activities and the happiness jar.</p>
 </div>
 
-<!-- ══════════════════════════════════════════
-     SECTION 06 — IDEATION: CRAZY EIGHTS
-══════════════════════════════════════════ -->
+<!-- ══════════ TRACTION ══════════ -->
 <div class="section">
-  <div class="eyebrow">Ideation · Crazy Eights</div>
-  <p class="ov-body" style="max-width:760px;margin-bottom:1rem;">We ran a Crazy Eights session as a team to explore many possible solutions quickly before converging. The first flow came out of it: opening the app, biometric scan, mood level for the day, reports and activity recommendations, happiness chest, profile, and closing the day with a reflective phrase.</p>
-  <div class="sketch-strip">
-    <div class="sketch-item">
-      <img src="hotaru-images/crazy8-panel1.png" alt="Sketch 1: onboarding and biometric scan">
-      <div class="sketch-lbl">Onboarding · Biometric scan</div>
-    </div>
-    <div class="sketch-item">
-      <img src="hotaru-images/crazy8-panel2.png" alt="Sketch 2: reports, recommendations and activities">
-      <div class="sketch-lbl">Reports · Recommendations · Activities</div>
-    </div>
-    <div class="sketch-item">
-      <img src="hotaru-images/crazy8-panel3.png" alt="Sketch 3: happiness chest, profile and final notification">
-      <div class="sketch-lbl">Happiness chest · Profile · End of day</div>
-    </div>
+  <div class="eyebrow">Traction · 2020</div>
+  <h2 class="hx-title">From a lockdown challenge<br><span class="gold">to a recognised startup.</span></h2>
+  <div class="tr-awards">
+    <div class="rs-item"><em>Accelerator</em><h3>La Nave Madrid</h3><span>Selected for its acceleration program.</span></div>
+    <div class="rs-item"><em>Winner</em><h3>IEBS Entrepreneur Competition</h3><span>Mobile / IoT category, 2020.</span></div>
+    <div class="rs-item"><em>Finalist</em><h3>Cruz Roja awards</h3><span>Tecnología Humanitaria.</span></div>
   </div>
-</div>
-
-<!-- ══════════════════════════════════════════
-     SECTION 07 — PROCESS OVERVIEW IMAGE
-══════════════════════════════════════════ -->
-<div class="section" style="background:var(--bg2);">
-  <div class="eyebrow">Working framework</div>
-  <div class="img-frame" style="max-width:640px;margin:0 auto;">
-    <img src="hotaru-images/hotaru-process.png" alt="Double Diamond: Understand and define, Think up, Decide, Prototype">
+  <div class="tr-nums">
+    <div><b>15+</b><span>user tests</span></div>
+    <div><b>110+</b><span>early adopters registered</span></div>
+    <div><b>2</b><span>rounds of non-functional MVP</span></div>
+  </div>
+  <div class="tr-split">
+    <div>
+      <p class="tr-h">Market · Spain</p>
+      <dl class="tr-mkt">
+        <div style="--w:100%"><dt>TAM · mobile internet users</dt><dd>38.5M</dd></div>
+        <div style="--w:62%"><dt>SAM · wellness and fitness app users, 16–64</dt><dd>6.5M</dd></div>
+        <div style="--w:40%"><dt>SOM · women, 25–54</dt><dd>2.17M</dd></div>
+      </dl>
+    </div>
+    <div>
+      <p class="tr-h">Business model · Freemium</p>
+      <p class="ov-body"><strong>Free:</strong> biometric scan, emotion journal and a limited set of personalised activities.<br><br><strong>Monthly, annual or lifetime:</strong> the Happiness Jar and additional features.</p>
+    </div>
   </div>
 </div>
 
@@ -708,6 +803,11 @@ html body .back-nav .back-btn{color:var(--nav-ink);} /* the back link takes the 
     </div>
   </div>
 </div>
+
+<!-- ══════════ CLOSING IMAGE ══════════ -->
+<figure class="closing reveal">
+  <img src="hotaru-images/hotaru-closing.webp" width="2400" height="1354" loading="lazy" alt="Hotaru app screens: selfie scan, emotional report and recommended activities">
+</figure>
 
 <!-- ══════════════════════════════════════════
      CLOSING — LINKS
