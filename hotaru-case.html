@@ -370,6 +370,48 @@ html body .back-nav .back-btn{color:var(--nav-ink);} /* the back link takes the 
 @media (max-width:768px){.next-case{padding-inline:var(--gutter,1.25rem);}}
 @media (prefers-reduced-motion:reduce){.nc-name .nc-arrow{transition:none;}}
 </style>
+<style id="hotaru-path">
+.jr{--j-bg:#17130F;--j-ink:#F6F1E6;--j-ink2:#BDB3A3;--j-gold:#E8C27E;background:radial-gradient(90% 40% at 70% 0%,#3A2C17 0%,var(--j-bg) 70%);color:var(--j-ink);padding:clamp(80px,10vw,144px) 4rem;}
+.jr-head{max-width:1100px;margin:0 auto 4rem;}
+.jr-head h2{font-size:clamp(2.5rem,6vw,5rem);font-weight:800;letter-spacing:-.045em;line-height:1;margin:1rem 0 1.5rem;}
+.jr-head h2 span{color:var(--j-gold);}
+.jr-head>p:last-child,.jr-copy p{color:var(--j-ink2);font-size:1.0625rem;line-height:1.65;}
+.jr .jr-kicker{color:var(--j-gold);font-size:.875rem;font-weight:500;}
+.jr-body{max-width:1100px;margin:0 auto;}
+.jr-steps{list-style:none;position:relative;}
+.jr-step{position:relative;padding:0 0 5rem 3rem;}
+.jr-copy h3{font-size:clamp(1.75rem,3vw,2.75rem);font-weight:800;letter-spacing:-.035em;line-height:1.08;margin:.75rem 0 1rem;}
+.jr-copy p:last-child{max-width:26rem;}
+.jr-path{position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:rgba(246,241,230,.14);}
+.jr-path i{position:absolute;inset:0;background:var(--j-gold);transform-origin:top;transform:scaleY(var(--p,1));}
+.jr-path b{position:absolute;left:-5px;top:calc(var(--p,1)*100%);width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#FFE9B5;box-shadow:0 0 0 6px rgba(255,215,130,.18),0 0 28px 10px rgba(255,200,90,.45);}
+.jr-shot,.jr-frame{border-radius:36px;overflow:hidden;background:#fff;aspect-ratio:390/844;border:6px solid #2E2822;box-shadow:0 0 0 1px rgba(246,241,230,.18),0 32px 80px rgba(0,0,0,.45);}
+.jr-shot{width:min(100%,280px);margin-top:2rem;}
+.jr-shot img,.jr-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;}
+.jr-stage{display:none;}
+.jr-beam{position:absolute;left:12%;right:12%;top:0;height:2px;z-index:5;background:#FFD98C;box-shadow:0 0 18px 6px rgba(255,205,100,.6);opacity:0;}
+/* desktop: one phone stays, the screens change as the path advances */
+.jr.is-live .jr-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4rem;}
+.jr.is-live .jr-step{min-height:80vh;display:flex;flex-direction:column;justify-content:center;padding-bottom:0;opacity:.28;transition:opacity .4s ease;}
+.jr.is-live .jr-step.on{opacity:1;}
+.jr.is-live .jr-shot{display:none;}
+.jr.is-live .jr-stage{display:flex;position:sticky;top:var(--nav-h,73px);align-self:start;height:calc(100vh - var(--nav-h,73px) - 90px);align-items:center;justify-content:center;}
+.jr-phone{height:min(100%,720px);aspect-ratio:390/844;border-radius:44px;background:#2E2822;padding:8px;box-shadow:0 0 0 1px rgba(246,241,230,.2),0 40px 100px rgba(0,0,0,.55),0 0 120px rgba(232,194,126,.16);}
+.jr-screen{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#fff;}
+.jr-screen img{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transition:opacity .5s ease;will-change:transform;}
+.jr-screen img.on{opacity:1;}
+.jr-screen.scanning .jr-beam{animation:jr-scan 2.2s ease-in-out infinite;}
+@keyframes jr-scan{0%{top:28%;opacity:0;}15%,85%{opacity:1;}100%{top:70%;opacity:0;}}
+.jr-more{max-width:1100px;margin:6rem auto 0;}
+.jr-more h3{font-size:clamp(1.75rem,3vw,2.5rem);font-weight:800;letter-spacing:-.035em;margin-bottom:2.5rem;}
+.jr-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem;}
+.jr-frame{border-radius:28px;border-width:5px;}
+.jr-card:nth-child(3) img{object-position:50% 77%;}
+.jr-card figcaption{margin-top:1.25rem;display:grid;gap:.25rem;}
+.jr-card span{color:var(--j-ink2);font-size:.875rem;line-height:1.5;}
+@media(max-width:900px){.jr-cards{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:768px){.jr{padding:72px 20px;}.jr-head h2{font-size:2.125rem;}.jr-step{padding-left:2rem;}.jr-cards{gap:1rem;}.jr-frame{border-radius:22px;border-width:4px;}}
+</style>
 </head>
 <body>
 <div id="wipe-overlay"></div>
@@ -399,15 +441,53 @@ html body .back-nav .back-btn{color:var(--nav-ink);} /* the back link takes the 
 </div>
 <div style="height:1px;background:var(--line);"></div>
 
-<!-- ══════════════════════════════════════════
-     SHOWCASE — Hero visual
-══════════════════════════════════════════ -->
-<div class="section" style="padding:3.5rem 4rem;background:var(--bg2);">
-  <div class="img-frame" style="max-width:1100px;margin:0 auto;">
-    <img src="hotaru-images/hotaru-final-ui.jpeg" alt="Hotaru: biometric onboarding, nutrition, relaxation and green corner">
+<!-- ══════════ THE PATH: scan → analysis → home → activities ══════════ -->
+<section class="jr" id="journey" aria-labelledby="jr-title">
+  <header class="jr-head">
+    <p class="jr-kicker">The experience</p>
+    <h2 id="jr-title">It reads how you feel.<br><span>Then it lights the way.</span></h2>
+    <p>Follow María from the first face scan to her first activity.</p>
+  </header>
+  <div class="jr-body">
+    <ol class="jr-steps">
+      <li class="jr-path" aria-hidden="true"><i></i><b></b></li>
+      <li class="jr-step" data-scan>
+        <div class="jr-copy"><p class="jr-kicker">01 · Scan</p><h3>First, look at the camera.</h3><p>Hotaru starts with your face, not with a form. Selfie, voice and emoji are the three signals it uses to read how you feel.</p></div>
+        <div class="jr-shot"><img src="hotaru-images/screens/selfie.webp" width="780" height="1689" alt="Face scan screen: look at the camera" loading="lazy"></div>
+      </li>
+      <li class="jr-step">
+        <div class="jr-copy"><p class="jr-kicker">01 · Scan</p><h3>A baseline for the week.</h3><p>The first selfie becomes the reference. The app compares it with the next ones to notice what changes.</p></div>
+        <div class="jr-shot"><img src="hotaru-images/screens/selfie-ok.webp" width="780" height="1688" alt="Successful selfie screen" loading="lazy"></div>
+      </li>
+      <li class="jr-step">
+        <div class="jr-copy"><p class="jr-kicker">02 · Analysis</p><h3>Then it names the feeling.</h3><p>Sadness and fear. Very anxious. Uncertainty at 75%. A clear reading, followed by what you can do about it.</p></div>
+        <div class="jr-shot"><img src="hotaru-images/screens/result.webp" width="780" height="2048" alt="Result screen: emotional state and recommended activity types" loading="lazy"></div>
+      </li>
+      <li class="jr-step">
+        <div class="jr-copy"><p class="jr-kicker">02 · Analysis</p><h3>And shows you why.</h3><p>Work, sedentary time, interaction, heart rate and contact with loved ones, day by day or week by week.</p></div>
+        <div class="jr-shot"><img src="hotaru-images/screens/report.webp" width="780" height="3045" alt="Personal report with charts" loading="lazy"></div>
+      </li>
+      <li class="jr-step">
+        <div class="jr-copy"><p class="jr-kicker">03 · Home</p><h3>Your week at a glance.</h3><p>Mood, pending activities and achievements in one place, with encouragement to keep going.</p></div>
+        <div class="jr-shot"><img src="hotaru-images/screens/home.webp" width="780" height="2829" alt="Home screen with weekly summary" loading="lazy"></div>
+      </li>
+      <li class="jr-step">
+        <div class="jr-copy"><p class="jr-kicker">04 · Activities</p><h3>Small things to do today.</h3><p>Meditation, food, reading and plants, recommended according to how you feel right now.</p></div>
+        <div class="jr-shot"><img src="hotaru-images/screens/habits.webp" width="780" height="2659" alt="Healthy habits recommendations" loading="lazy"></div>
+      </li>
+    </ol>
+    <div class="jr-stage" aria-hidden="true"><div class="jr-phone"><div class="jr-screen"><span class="jr-beam"></span></div></div></div>
   </div>
-  <div class="img-caption">Biometric onboarding · Nutrition · Relaxation · Green corner</div>
-</div>
+  <div class="jr-more">
+    <h3>Where the path leads</h3>
+    <div class="jr-cards">
+      <figure class="jr-card"><div class="jr-frame"><img src="hotaru-images/screens/recipe.webp" width="780" height="3280" alt="Banana and oat pancake recipe" loading="lazy"></div><figcaption><b>Nutrition</b><span>Simple recipes, step by step.</span></figcaption></figure>
+      <figure class="jr-card"><div class="jr-frame"><img src="hotaru-images/screens/meditation.webp" width="780" height="2860" alt="Guided meditation screen" loading="lazy"></div><figcaption><b>Relaxation</b><span>Guided meditations for anxiety and stress.</span></figcaption></figure>
+      <figure class="jr-card"><div class="jr-frame"><img src="hotaru-images/screens/green.webp" width="780" height="3280" alt="Vertical garden guide" loading="lazy"></div><figcaption><b>Green corner</b><span>A mini vertical garden to reconnect.</span></figcaption></figure>
+      <figure class="jr-card"><div class="jr-frame"><img src="hotaru-images/screens/jar.webp" width="780" height="1689" alt="Happiness jar, empty state" loading="lazy"></div><figcaption><b>Happiness jar</b><span>Save memories that make you happy.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
 
 <!-- ══════════════════════════════════════════
      SECTION 01 — OVERVIEW & CONTEXT
@@ -590,48 +670,6 @@ html body .back-nav .back-btn{color:var(--nav-ink);} /* the back link takes the 
   <div class="eyebrow">Working framework</div>
   <div class="img-frame" style="max-width:640px;margin:0 auto;">
     <img src="hotaru-images/hotaru-process.png" alt="Double Diamond: Understand and define, Think up, Decide, Prototype">
-  </div>
-</div>
-
-<!-- ══════════════════════════════════════════
-     SECTION 08 — FINAL UI
-══════════════════════════════════════════ -->
-<div class="section">
-  <div class="eyebrow">Final UI · Prototype</div>
-  <div class="section-label">
-    <div class="sl-text">From uncertainty to action</div>
-    <div class="sl-line"></div>
-    <div class="sl-text">5 key moments</div>
-  </div>
-  <div class="img-frame" style="background:#0A0A10;">
-    <img src="hotaru-images/hotaru-final-ui.jpeg" alt="Hotaru: final prototype screens">
-  </div>
-  <div class="ui-flow-labels">
-    <div class="ui-label">
-      <div class="ui-label-n">01</div>
-      <div class="ui-label-t">Biometric onboarding</div>
-      <div class="ui-label-d">A reference selfie compared week over week.</div>
-    </div>
-    <div class="ui-label">
-      <div class="ui-label-n">02</div>
-      <div class="ui-label-t">Successful selfie</div>
-      <div class="ui-label-d">A friendly confirmation that lowers the friction of onboarding.</div>
-    </div>
-    <div class="ui-label">
-      <div class="ui-label-n">03</div>
-      <div class="ui-label-t">Nutrition</div>
-      <div class="ui-label-d">Simple, guided recipes with time and ingredients.</div>
-    </div>
-    <div class="ui-label">
-      <div class="ui-label-n">04</div>
-      <div class="ui-label-t">Relaxation</div>
-      <div class="ui-label-d">Guided meditations with their benefits explained.</div>
-    </div>
-    <div class="ui-label">
-      <div class="ui-label-n">05</div>
-      <div class="ui-label-t">Green corner</div>
-      <div class="ui-label-d">A step-by-step mini vertical garden, to connect with nature.</div>
-    </div>
   </div>
 </div>
 
@@ -905,6 +943,33 @@ body.dark-mode #portfolio-dock .icon-sun{display:inline;}
     ov.style.clipPath='circle(0% at 50% 50%)';
     try{ sessionStorage.removeItem('wipeEntry'); }catch(err){}
   });
+})();
+</script>
+<script id="hotaru-path-js">
+/* THE PATH: without JS, on small screens or with reduced motion every step keeps its own screenshot */
+(function(){
+  var jr=document.getElementById('journey'); if(!jr) return;
+  var steps=[].slice.call(jr.querySelectorAll('.jr-step')), list=jr.querySelector('.jr-steps'), screen=jr.querySelector('.jr-screen');
+  var shots=steps.map(function(s){ var i=s.querySelector('img').cloneNode(); i.alt=''; screen.appendChild(i); return i; });
+  var wide=window.matchMedia('(min-width:901px) and (min-height:560px)'), still=window.matchMedia('(prefers-reduced-motion:reduce)');
+  function clamp(v){ return Math.max(0,Math.min(1,v)); }
+  function draw(){
+    var live=wide.matches&&!still.matches, mid=window.innerHeight*.55, r=list.getBoundingClientRect();
+    jr.classList.toggle('is-live',live);
+    list.style.setProperty('--p',still.matches?1:clamp((mid-r.top)/r.height));
+    if(!live) return;
+    var cur=0;
+    steps.forEach(function(s,i){ if(s.getBoundingClientRect().top<=mid) cur=i; });
+    steps.forEach(function(s,i){ s.classList.toggle('on',i===cur); shots[i].classList.toggle('on',i===cur); });
+    /* long screens scroll inside the phone while their step is read */
+    var b=steps[cur].getBoundingClientRect(), t=clamp(((mid-b.top)/b.height-.15)/.7), extra=Math.max(0,shots[cur].offsetHeight-screen.offsetHeight);
+    shots[cur].style.transform='translateY('+(-extra*t)+'px)';
+    screen.classList.toggle('scanning',steps[cur].hasAttribute('data-scan'));
+  }
+  window.addEventListener('scroll',draw,{passive:true});
+  window.addEventListener('resize',draw);
+  window.addEventListener('load',draw);
+  draw();
 })();
 </script>
 </body>
