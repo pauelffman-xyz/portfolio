@@ -370,6 +370,57 @@ html body .back-nav .back-nav-title,html body .back-nav .back-nav-right,html bod
 @media (max-width:768px){.next-case{padding-inline:var(--gutter,1.25rem);}}
 @media (prefers-reduced-motion:reduce){.nc-name .nc-arrow{transition:none;}}
 </style>
+<style id="fm-mobile">
+.ph{width:min(300px,72vw,37vh);aspect-ratio:393/852;background:#0D0D0D;border-radius:13%/6%;padding:8px;box-shadow:0 2px 6px rgba(0,0,0,.08),0 32px 64px -16px rgba(0,0,0,.28);flex:none;}
+.sc{position:relative;width:100%;height:100%;overflow:hidden;border-radius:11%/5.2%;background:#fff;}
+.sc img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;}
+.ph.scrolls .sc img,.fm-hero .main .sc img{height:auto;will-change:transform;}
+.fm-hero{display:flex;justify-content:center;align-items:center;padding:4rem 20px 5rem;overflow:hidden;background:linear-gradient(160deg,#7FD8E3 0%,#F2A6D0 55%,#F5C93B 100%);}
+.fm-hero .ph{width:min(300px,52vw);}
+.fm-hero .main{position:relative;z-index:2;}
+.fm-hero .side{width:min(250px,40vw);opacity:.98;}
+.fm-hero .l{margin-right:-3rem;transform:rotate(-7deg) translateY(var(--float,0px));}
+.fm-hero .r{margin-left:-3rem;transform:rotate(7deg) translateY(var(--float,0px));}
+.fm-intro{padding-bottom:3rem!important;}
+.fm-step{--t:#7FD8E3;background:color-mix(in srgb,var(--t) 24%,var(--bg));}
+.t-yel{--t:#F5C93B;}.t-pink{--t:#F2A6D0;}
+.fm-pin{display:flex;align-items:center;justify-content:center;gap:clamp(40px,9vw,140px);min-height:100vh;padding:96px 4rem 110px;}
+.fm-step:nth-of-type(odd) .fm-copy{order:2;}
+.fm-step.long{height:240vh;}
+.fm-step.long .fm-pin{position:sticky;top:0;height:100vh;min-height:620px;}
+.fm-copy{max-width:420px;}
+.fm-k{font-weight:700;font-size:.9375rem;margin-bottom:1rem;}
+.fm-copy h2{font-size:clamp(2rem,4vw,3.25rem);font-weight:800;letter-spacing:-.04em;line-height:1.02;margin-bottom:1.25rem;}
+.fm-copy p{font-size:1.0625rem;line-height:1.7;}
+.dens .sc img{position:absolute;inset:0;opacity:0;transition:opacity .5s var(--ease);}
+.dens .sc img.on{opacity:1;}
+.fm-seg{display:inline-flex;flex-wrap:wrap;gap:4px;margin-top:1.5rem;background:var(--card);padding:4px;border-radius:100px;box-shadow:var(--sh-card);}
+.fm-seg button{font:600 .8125rem 'Geist',sans-serif;border:0;background:none;color:var(--paper);min-height:40px;padding:0 1rem;border-radius:100px;cursor:pointer;}
+.fm-seg button.on{background:var(--paper);color:var(--bg);}
+.fm-price{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.5rem;}
+.fm-price div{border-top:3px solid #7FD8E3;padding-top:.75rem;min-width:150px;}
+.fm-price div:nth-child(2){border-color:#F5C93B;}.fm-price div:nth-child(3){border-color:#F2A6D0;}
+.fm-price dt{font-size:.8125rem;color:var(--ash);}
+.fm-price dd{font-size:1.75rem;font-weight:800;letter-spacing:-.03em;}
+.fm-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem;margin-top:4rem;}
+.fm-row .ph{width:100%;box-shadow:var(--sh-card);}
+.fm-row figcaption{font-size:.875rem;line-height:1.55;color:var(--ash);margin-top:1.25rem;}
+.fm-row figcaption b{display:block;color:var(--paper);font-size:1rem;}
+@media(max-width:900px){
+  .fm-pin{flex-direction:column;gap:2.5rem;min-height:0;padding:72px 20px;}
+  .fm-step:nth-of-type(odd) .fm-copy{order:0;}
+  .fm-step.long{height:auto;}
+  .fm-step.long .fm-pin{position:static;height:auto;min-height:0;}
+  .ph{width:min(290px,76vw);}
+  .fm-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:1.25rem;margin-inline:-20px;padding:0 20px 2rem;scroll-padding-inline:20px;}
+  .fm-row figure{flex:0 0 68vw;max-width:280px;scroll-snap-align:start;}
+  .fm-row .ph{width:100%;}
+  .fm-hero{padding:3rem 0 3.5rem;}
+  .fm-hero .ph.main{width:52vw;max-width:260px;}
+  .fm-hero .ph.side{width:38vw;max-width:200px;}
+}
+@media (prefers-reduced-motion:reduce){.ph.scrolls .sc{overflow-y:auto;}.dens .sc img{transition:none;}}
+</style>
 </head>
 <body>
 <div id="wipe-overlay"></div>
@@ -397,16 +448,11 @@ html body .back-nav .back-nav-title,html body .back-nav .back-nav-right,html bod
     <div class="cm-row"><div class="cm-label">Platform</div><div class="cm-val">fancymonas.io</div></div>
   </div>
 </div>
-<div style="height:1px;background:var(--line);"></div>
-
-<!-- ══════════════════════════════════════════
-     SHOWCASE — Hero visual
-══════════════════════════════════════════ -->
-<div class="section" style="padding:3.5rem 4rem;background:var(--bg2);">
-  <div class="img-frame" style="max-width:1100px;margin:0 auto;">
-    <img src="fancymonas-images/fancymonas-hero.png" alt="Fancy Monas: home, categories, filters and checkout of the full experience">
-  </div>
-  <div class="img-caption">Editorial home · Artwork categories · Filters · Checkout of the full experience</div>
+<!-- ══════════ SHOWCASE ══════════ -->
+<div class="fm-hero">
+  <div class="ph side l" ><div class="sc"><img src="fancymonas-images/m-grid3.webp" alt="Shop grid with the collection"></div></div>
+  <div class="ph main" ><div class="sc"><img src="fancymonas-images/m-home.webp" alt="Fancy Monas home"></div></div>
+  <div class="ph side r" ><div class="sc"><img src="fancymonas-images/m-favs.webp" alt="Favorites sheet"></div></div>
 </div>
 
 <!-- ══════════════════════════════════════════
@@ -462,117 +508,65 @@ html body .back-nav .back-nav-title,html body .back-nav .back-nav-right,html bod
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════
-     SECTION 03 — HOME
-══════════════════════════════════════════ -->
-<div class="section" style="background:var(--bg2);--gold:var(--yellow);">
-  <div class="eyebrow">⭐ Home</div>
-  <div class="section-label">
-    <div class="sl-text">fancymonas.io</div>
-    <div class="sl-line"></div>
-    <div class="sl-text">Editorial hero + cart access</div>
-  </div>
-  <p class="ov-body" style="max-width:760px;margin-bottom:2rem;">The home combines the hero of the featured work ("1942 unique works, created by Edgardo") with a direct CTA to the shop. It always keeps the summary of the purchase in progress at hand: price per work by quantity, volume discounts and the detail of what each piece includes (NFT + fine art print).</p>
-  <div style="max-width:560px;margin:0 auto 2.5rem;background:#0D0D0D;border-radius:16px;padding:2.5rem 2rem;text-align:center;">
-    <div style="font-family:'Geist',sans-serif;font-weight:800;font-size:clamp(1.375rem,2.8vw,2rem);line-height:1.18;letter-spacing:-.02em;">
-      <span style="color:var(--pink);">🐒 1942 UNIQUE WORKS,</span><br>
-      <span style="color:var(--celeste);">CREATED</span> 🍌<br>
-      <span style="color:#fff;">BY</span> ⭐<br>
-      <span style="color:var(--yellow);">EDGARDO GIMÉNEZ</span> 🌈
-    </div>
-  </div>
-  <div class="img-frame">
-    <img src="fancymonas-images/fancymonas-home.png" alt="Fancy Monas: home with editorial hero and purchase panel">
-  </div>
-  <div class="img-caption">Collection hero · Artwork grid · "My purchase" summary with volume pricing</div>
+<!-- ══════════ JOURNEY ══════════ -->
+<div class="fm-intro section">
+  <div class="eyebrow">⭐ Mobile experience</div>
+  <div class="ov-title">From 1942 works<br>to the one that's yours.</div>
 </div>
-
-<!-- ══════════════════════════════════════════
-     SECTION 04 — SHOP CON FILTROS
-══════════════════════════════════════════ -->
-<div class="section">
-  <div class="eyebrow">🍌 Shop · fancymonas.io/works</div>
-  <div class="section-label">
-    <div class="sl-text">1942 works, one discovery experience</div>
-    <div class="sl-line"></div>
-    <div class="sl-text">Grid · List · Filters</div>
-  </div>
-  <p class="ov-body" style="max-width:760px;margin-bottom:2rem;">With a collection of 1942 pieces, the shop needed two things: <strong>speed to explore</strong> and <strong>clarity about what is available</strong>. We designed two views (a dense grid and a list with a large preview), filters by attribute, and an "Available" toggle that is always visible, so nobody wastes time on works that are already sold.</p>
-  <div class="img-frame">
-    <img src="fancymonas-images/fancymonas-shop.png" alt="Fancy Monas: shop with grid view, list view and filters">
-  </div>
-  <div class="img-caption">Grid view · List view with preview · Availability toggle and favorites</div>
-</div>
-
-<!-- ══════════════════════════════════════════
-     SECTION 05 — OBRA & COLECCIÓN
-══════════════════════════════════════════ -->
-<div class="section" style="background:var(--bg2);--gold:var(--celeste);">
-  <div class="eyebrow">🌈 Artwork · fancymonas.io/collection</div>
-  <div class="attr-grid">
-    <div class="img-frame">
-      <img src="fancymonas-images/fancymonas-obra.png" alt="Fancy Monas: artwork page, favorites and purchase confirmation">
+<div class="fm-step t-cel long">
+  <div class="fm-pin">
+    <div class="fm-copy">
+      <div class="fm-k">01 · Discover</div>
+      <h2>The artist and the art come first.</h2>
+      <p>The mobile home opens on a work, states what the collection is and keeps the shop one tap away. Scroll on to see it all.</p>
+      
     </div>
-    <div>
-      <div class="ov-title" style="font-size:clamp(2rem,3vw,3rem);margin-bottom:1rem;">Fancy Mona <span class="gold">#113</span></div>
-      <p class="ov-body">Each work is unique and defined by its own generative attributes. The artwork page presents those attributes as the main selling point, lets you try the work "in a space" before buying, and uses a favorites modal to guide anyone who hasn't yet decided which one to pick among 1942 options.</p>
-      <div class="attr-quote">"You've successfully bought your Fancy Mona! Within 24 hours you'll get an email with news about your purchase and shipping."</div>
-      <div class="attr-tags">
-        <span class="attr-tag" style="background:var(--pink);border-color:var(--pink);">Background: violet</span>
-        <span class="attr-tag" style="background:var(--celeste);border-color:var(--celeste);">Fur: blue</span>
-        <span class="attr-tag" style="background:var(--yellow);border-color:var(--yellow);">Suit: awesome</span>
-        <span class="attr-tag">Hat: Flintstone hairdo</span>
-      </div>
-      <div class="attr-cols">
-        <div class="attr-col">
-          <div class="attr-col-t">On the artwork page</div>
-          <ul>
-            <li>Price and generative traits</li>
-            <li>"View in a space" and "try it" before buying</li>
-            <li>Fine art print: 60×60cm, Hahnemühle paper</li>
-          </ul>
-        </div>
-        <div class="attr-col">
-          <div class="attr-col-t">After buying</div>
-          <ul>
-            <li>Clear confirmation of the next steps</li>
-            <li>Option to create an account or continue as a guest</li>
-            <li>Favorites modal to keep exploring the collection</li>
-          </ul>
-        </div>
-      </div>
-    </div>
+    <div class="ph scrolls" ><div class="sc"><img src="fancymonas-images/m-home.webp" alt="Fancy Monas mobile home, full length"></div></div>
   </div>
 </div>
-
-<!-- ══════════════════════════════════════════
-     SECTION 06 — FLUJO DE COMPRA
-══════════════════════════════════════════ -->
-<div class="section" style="--gold:var(--yellow);">
-  <div class="eyebrow">⭐ Purchase flow</div>
-  <p class="ov-body" style="max-width:760px;">From 1942 works to a single purchase decision, in four frictionless steps.</p>
-  <div class="dd-grid dd-grid-4">
-    <div class="dd-step">
-      <div class="dd-n">Step 1</div>
-      <div class="dd-t">Discover</div>
-      <div class="dd-d">Editorial home with the artist's story and direct access to the shop.</div>
+<div class="fm-step t-yel">
+  <div class="fm-pin">
+    <div class="fm-copy">
+      <div class="fm-k">02 · Explore</div>
+      <h2>Zoom in on one, or scan many.</h2>
+      <p>With 1942 pieces, people need to switch between looking closely and browsing fast. The grid goes from one to three works per row, with an "Available" filter always at hand.</p>
+      <div class="fm-seg" role="group" aria-label="Works per row"><button type="button" class="on">1 per row</button><button type="button">2 per row</button><button type="button">3 per row</button></div>
     </div>
-    <div class="dd-step">
-      <div class="dd-n">Step 2</div>
-      <div class="dd-t">Explore</div>
-      <div class="dd-d">Shop with filters, grid and list views, and real-time availability.</div>
-    </div>
-    <div class="dd-step">
-      <div class="dd-n">Step 3</div>
-      <div class="dd-t">Choose the work</div>
-      <div class="dd-d">Artwork page with attributes, favorites and view in a space.</div>
-    </div>
-    <div class="dd-step">
-      <div class="dd-n">Step 4</div>
-      <div class="dd-t">Buy</div>
-      <div class="dd-d">Checkout with volume pricing and instant confirmation.</div>
-    </div>
+    <div class="ph dens"><div class="sc">
+  <img class="on" src="fancymonas-images/m-grid1.webp" alt="Shop with one work per row">
+  <img src="fancymonas-images/m-grid2.webp" alt="Shop with two works per row">
+  <img src="fancymonas-images/m-grid3.webp" alt="Shop with three works per row">
+</div></div>
   </div>
+</div>
+<div class="fm-step t-pink">
+  <div class="fm-pin">
+    <div class="fm-copy">
+      <div class="fm-k">03 · Save</div>
+      <h2>Keep the ones you like.</h2>
+      <p>Choosing takes time. A favorites list works as a guest or signed in, so nobody has to register just to remember a work.</p>
+      
+    </div>
+    <div class="ph " ><div class="sc"><img src="fancymonas-images/m-favs.webp" alt="Sheet inviting to create a favorites list"></div></div>
+  </div>
+</div>
+<div class="fm-step t-cel long">
+  <div class="fm-pin">
+    <div class="fm-copy">
+      <div class="fm-k">04 · Get to know it</div>
+      <h2>Every trait has a story.</h2>
+      <p>The artwork page lets you add a display device and explains the historical references behind each trait, from Courrèges glasses to the Flintstone hairdo.</p>
+      
+    </div>
+    <div class="ph scrolls" ><div class="sc"><img src="fancymonas-images/m-artwork.webp" alt="Artwork page with display add-on and historical references"></div></div>
+  </div>
+</div>
+<div class="fm-buy section">
+  <div class="eyebrow">⭐ 05 · Buy</div>
+  <div class="ov-title">Art checkout,<br>no crypto homework.</div>
+  <p class="ov-body" style="max-width:620px;">A familiar e-commerce flow: cart, details, review, confirmation. The more works you take, the lower the price of each one.</p>
+  <dl class="fm-price"><div><dt>1 to 3 works</dt><dd>2500 USD</dd></div><div><dt>4 to 7 works</dt><dd>2200 USD</dd></div><div><dt>8 or more</dt><dd>2000 USD</dd></div></dl>
+  <div class="fm-row"><figure><div class="ph " ><div class="sc"><img src="fancymonas-images/m-cart.webp" alt="My purchase sheet with price and fine art print"></div></div><figcaption><b>My purchase</b>Price, volume discounts and what each work includes.</figcaption></figure><figure><div class="ph " ><div class="sc"><img src="fancymonas-images/m-form.webp" alt="Contact and shipping form"></div></div><figcaption><b>Your details</b>Contact, shipping type and billing, with progress on top.</figcaption></figure><figure><div class="ph " ><div class="sc"><img src="fancymonas-images/m-summary.webp" alt="Order summary with sample data"></div></div><figcaption><b>Review</b>Everything editable before paying. Sample data.</figcaption></figure><figure><div class="ph " ><div class="sc"><img src="fancymonas-images/m-success.webp" alt="Purchase confirmation"></div></div><figcaption><b>Done</b>What happens next, and when.</figcaption></figure></div>
 </div>
 
 <!-- ══════════════════════════════════════════
@@ -846,5 +840,30 @@ body.dark-mode #portfolio-dock .icon-sun{display:inline;}
 </script>
 <script>(function(){try{if(localStorage.getItem('pe-theme')==='dark')document.body.classList.add('dark-mode')}catch(e){}})()</script>
 
+<script id="fm-mobile-js">
+(function(){
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var phones=[].slice.call(document.querySelectorAll('.ph.scrolls'));
+  var sides=document.querySelectorAll('.fm-hero .side');
+  function clamp(v){return Math.max(0,Math.min(1,v));}
+  function paint(){
+    if(still) return;
+    var vh=innerHeight;
+    phones.forEach(function(ph){
+      var sc=ph.firstElementChild,img=sc.firstElementChild,row=ph.closest('.fm-step'),p;
+      if(innerWidth>900){var r=row.getBoundingClientRect();p=clamp(-r.top/(r.height-vh));}
+      else{var b=ph.getBoundingClientRect();p=clamp((vh*.65-b.top)/(vh*.65));}
+      img.style.transform='translateY('+(-p*Math.max(0,img.offsetHeight-sc.clientHeight))+'px)';
+    });
+    sides.forEach(function(el){el.style.setProperty('--float',(-Math.min(scrollY,600)*.08)+'px');});
+  }
+  addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);addEventListener('load',paint);paint();
+  var d=document.querySelector('.dens'),btns=document.querySelectorAll('.fm-seg button'),imgs=d.querySelectorAll('img'),i=0,timer;
+  function show(n){i=n;imgs.forEach(function(e,k){e.classList.toggle('on',k===n);});btns.forEach(function(e,k){e.classList.toggle('on',k===n);e.setAttribute('aria-pressed',k===n);});}
+  btns.forEach(function(b,k){b.addEventListener('click',function(){clearInterval(timer);show(k);});});
+  show(0);
+  if(!still) timer=setInterval(function(){show((i+1)%3);},2200);
+})();
+</script>
 </body>
 </html>
