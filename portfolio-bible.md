@@ -1,6 +1,8 @@
 # Paula Elffman — Portfolio OS · Design Bible
 
-*Última actualización: 31 de diciembre de 2026. **Home: card de hotaru animada y más arriba.** La card usa la animación de escaneo del case, en CSS, y pasa al lugar de smartpass (sexta en More work); smartpass baja al lugar que tenía hotaru. Pendiente de aprobación de Paula. Ver "Home: card de hotaru animada (31 de diciembre de 2026)" al final.*
+*Última actualización: 31 de diciembre de 2026. **Home: card de fancy monas animada.** La card muestra el shop que se acerca de muchas obras a una, el corazón que se enciende y esa misma mona en "Mi compra", con las pantallas reales. Pendiente de aprobación de Paula. Ver "Home: card de fancy monas animada (31 de diciembre de 2026)" al final.*
+
+*Última actualización previa: 31 de diciembre de 2026. **Home: card de hotaru animada y más arriba.** La card usa la animación de escaneo del case, en CSS, y pasa al lugar de smartpass (sexta en More work); smartpass baja al lugar que tenía hotaru. Pendiente de aprobación de Paula. Ver "Home: card de hotaru animada (31 de diciembre de 2026)" al final.*
 
 *Última actualización previa: 29 de diciembre de 2026. **About: experiencia plegable y motion de scroll.** En `index.html`, Experience pasa a filas que se abren al tocarlas y el statement se enciende palabra por palabra al scrollear. Pendiente de aprobación de Paula. Ver "About: experiencia plegable y motion de scroll" al final.*
 
@@ -3871,3 +3873,23 @@ La cadena publicada no coincide con el orden de la home (ya venía de antes). Pa
 | `everyone-case.html` | muv | belo |
 
 `memorable-case.html` (lleva a foody) ya está bien.
+
+---
+
+## Home: card de fancy monas animada (31 de diciembre de 2026)
+
+*🟡 Aplicado en `index.html`. Falta que Paula lo revise y lo publique.*
+
+**Pedido:** mejorar el cover de la card, que no le gustaba (`assets/fancymonas.jpg`, un teléfono oscuro e inclinado). El archivo queda en `assets/`.
+
+### Cover `.wc-cover--fmonas`
+
+- **Idea:** "From 1942 works to the one that's yours", la frase del case, contada sin texto.
+- **Loop de 9 s, solo CSS:** (1) el shop con tres obras por fila; (2) la grilla se acerca hasta la mona violeta; (3) se enciende el corazón; (4) los teléfonos se corren y sube "Mi compra" con esa misma mona. Vuelve al inicio.
+- **Composición:** tres teléfonos (home, shop, compra) sobre el degradé celeste, rosa y amarillo del hero del case. No lleva texto, para no repetir la composición de hotaru, que queda justo arriba en desktop.
+- **Pantallas:** `fancymonas-images/m-home.webp`, `m-grid3.webp`, `m-grid2.webp` y `m-cart.webp`, las mismas del case. `m-grid2` solo se usa para mostrar nítida la obra ampliada.
+- **Ojo:** el zoom está calculado sobre la posición de la mona violeta en `m-grid3` y `m-grid2`. Si se cambian esas capturas, hay que recalcular `fm-zoom` y `.fm-one`.
+- **Escala:** container queries (`cqw`). **Colores fijos** en modo claro y oscuro.
+- **`prefers-reduced-motion`:** queda quieta en el shop con tres obras por fila.
+- Rubro, nombre, línea y orden no cambiaron.
+- **Detalle de las capturas:** en el shop todas las obras dicen #100 (dato de muestra) y en la compra esa mona es la #113.
