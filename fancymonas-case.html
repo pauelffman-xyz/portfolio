@@ -421,6 +421,83 @@ html body .back-nav .back-nav-title,html body .back-nav .back-nav-right,html bod
 }
 @media (prefers-reduced-motion:reduce){.ph.scrolls .sc{overflow-y:auto;}.dens .sc img{transition:none;}}
 </style>
+<style id="fm-desktop-nfc">
+/* DESKTOP + NFC (Dec 2026). Desktop: the home in a browser that scrolls with the page, then four pieces.
+   NFC: black section; the framed work, its QR and the landing it opens, step by step. */
+.bw{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(13,13,13,.06),0 2px 6px rgba(0,0,0,.05),0 32px 72px -16px rgba(0,0,0,.24);}
+.bw-bar{display:flex;gap:6px;align-items:center;height:30px;padding:0 14px;background:#EFEFF1;}
+.bw-bar i{width:9px;height:9px;border-radius:50%;background:#CFCFD4;}
+.bw-v{position:relative;overflow:hidden;}
+.bw-v img{display:block;width:100%;height:auto;}
+.fd-home{height:300vh;background:linear-gradient(180deg,var(--bg) 0%,color-mix(in srgb,#7FD8E3 30%,var(--bg)) 22%,color-mix(in srgb,#F2A6D0 26%,var(--bg)) 100%);}
+.fd-pin{position:sticky;top:0;height:100vh;min-height:620px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,3.4vh,36px);padding:88px 4rem 104px;}
+.fd-head{width:100%;max-width:1120px;display:flex;align-items:flex-end;justify-content:space-between;gap:2rem 4rem;}
+.fd-head .eyebrow{margin-bottom:.75rem;}
+.fd-head h2{font-size:clamp(2rem,4vw,3.25rem);font-weight:800;letter-spacing:-.04em;line-height:1.02;}
+.fd-head p{max-width:400px;font-size:1.0625rem;line-height:1.65;}
+.fd-home .bw{width:min(1120px,100%,calc((100vh - 360px)*1.6));}
+.fd-home .bw-v{aspect-ratio:16/10;}
+.fd-home .bw-v img{will-change:transform;}
+.fd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(24px,3vw,40px);max-width:1200px;margin:0 auto;}
+.fd-grid .bw{box-shadow:var(--sh-card);}
+.fd-grid .bw-v{aspect-ratio:1400/990;}
+.fd-grid figcaption{margin-top:1.25rem;font-size:1rem;line-height:1.6;color:var(--ash);max-width:32rem;}
+.fd-grid figcaption b{display:block;color:var(--paper);font-size:1.25rem;letter-spacing:-.02em;margin-bottom:.25rem;}
+.fd-cyc img{position:absolute;inset:0;opacity:0;transition:opacity .5s var(--ease);}
+.fd-cyc img.on{opacity:1;}
+.fd-pan img{will-change:transform;}
+/* NFC */
+.nfc{--gold:#F2A6D0;height:480vh;background:#0D0D0D;color:#fff;}
+.nfc-pin{position:sticky;top:0;height:100vh;min-height:660px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:clamp(32px,5vw,96px);max-width:1360px;margin:0 auto;padding:88px 4rem 104px;}
+.nfc .eyebrow{color:rgba(255,255,255,.66);margin-bottom:1rem;}
+.nfc h2{font-size:clamp(2.25rem,4.4vw,4rem);font-weight:800;letter-spacing:-.045em;line-height:.98;margin-bottom:clamp(20px,4vh,40px);}
+.nfc h2 span{background:linear-gradient(90deg,#F5C93B,#F2A6D0);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.nfc-steps{list-style:none;}
+.nfc-steps button{display:block;width:100%;min-height:44px;padding:.625rem 0 .625rem 1.25rem;border:0;border-left:2px solid rgba(255,255,255,.18);background:none;color:rgba(255,255,255,.6);font:inherit;text-align:left;cursor:pointer;transition:color .4s ease,border-color .4s ease;}
+.nfc-steps button:hover{color:#fff;}
+.nfc-steps button:focus-visible{outline:2px solid #F2A6D0;outline-offset:2px;}
+.nfc-steps b{display:block;font-size:1.125rem;letter-spacing:-.015em;}
+.nfc-steps span{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease-apple);}
+.nfc-steps em{overflow:hidden;font-style:normal;font-size:1rem;line-height:1.6;color:rgba(255,255,255,.72);max-width:26rem;}
+.nfc-steps .on button{color:#fff;border-color:#F2A6D0;}
+.nfc-steps .on span{grid-template-rows:1fr;}
+.nfc-stage{position:relative;height:min(100%,700px);display:flex;align-items:center;justify-content:center;}
+.nfc-frame{position:relative;width:min(88%,62vh);transform:translateX(0);transition:transform 1s var(--ease-apple),opacity 1s var(--ease-apple);}
+.nfc-frame img{display:block;width:100%;height:auto;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 140px rgba(242,166,208,.14);}
+.nfc-tag{position:absolute;left:89.7%;top:94.3%;width:7%;aspect-ratio:1;translate:-50% -50%;border-radius:22%;border:2px solid #E8386D;}
+.nfc-tag::before,.nfc-tag::after{content:'';position:absolute;inset:-2px;border-radius:inherit;border:2px solid #E8386D;animation:nfc-ping 2.4s cubic-bezier(.2,.6,.35,1) infinite;}
+.nfc-tag::after{animation-delay:.8s;}
+@keyframes nfc-ping{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(3);opacity:0}}
+.nfc .ph{position:absolute;right:4%;top:50%;width:min(300px,40%,34vh);z-index:2;box-shadow:0 0 0 1px rgba(255,255,255,.26),0 40px 90px rgba(0,0,0,.7);transform:translateY(-50%);transition:transform .9s var(--ease-apple),opacity .5s ease;}
+.nfc .sc{background:#0D0D0D;}
+.nfc .sc img{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transition:opacity .45s ease;}
+.nfc .sc img.on{opacity:1;}
+.nfc .sc img.mid{top:10.5%;}
+.nfc[data-step="0"] .ph{transform:translateY(-20%) scale(.55);opacity:0;}
+.nfc:not([data-step="0"]) .nfc-frame{transform:translateX(-22%) scale(.86);opacity:.45;}
+.nfc:not([data-step="0"]) .nfc-tag{visibility:hidden;}
+@media(max-width:900px){
+  .fd-home{height:auto;}
+  .fd-pin{position:static;height:auto;min-height:0;padding:72px 20px;}
+  .fd-head{flex-direction:column;align-items:flex-start;}
+  .fd-home .bw{width:100%;}
+  .fd-home .bw-v{aspect-ratio:4/5;}
+  .fd-grid{grid-template-columns:minmax(0,1fr);gap:3.5rem;}
+  .nfc{height:auto;}
+  .nfc-pin{position:static;height:auto;min-height:0;grid-template-columns:minmax(0,1fr);gap:2.5rem;padding:80px 20px 88px;}
+  .nfc-copy{display:contents;}
+  .nfc-top{order:0;}.nfc-stage{order:1;height:min(560px,132vw);}.nfc-steps{order:2;}
+  .nfc h2{margin-bottom:0;}
+  .nfc-frame{width:86%;}
+  .nfc .ph{width:min(250px,62vw);right:50%;transform:translate(50%,-50%);}
+  .nfc[data-step="0"] .ph{transform:translate(50%,-20%) scale(.55);}
+  .nfc:not([data-step="0"]) .nfc-frame{transform:scale(.94);opacity:.25;}
+}
+@media(prefers-reduced-motion:reduce){
+  .nfc-frame,.nfc .ph,.nfc .sc img,.fd-cyc img,.nfc-steps span,.nfc-steps button{transition:none;}
+  .nfc-tag::before,.nfc-tag::after{animation:none;}
+}
+</style>
 </head>
 <body>
 <div id="wipe-overlay"></div>
@@ -444,7 +521,7 @@ html body .back-nav .back-nav-title,html body .back-nav .back-nav-right,html bod
   <div class="cover-meta">
     <div class="cm-row"><div class="cm-label">Client</div><div class="cm-val">BAG · Beyond Art Group</div></div>
     <div class="cm-row"><div class="cm-label">Artist</div><div class="cm-val">Edgardo Giménez</div></div>
-    <div class="cm-row"><div class="cm-label">Role</div><div class="cm-val">Product Design: Home, Shop, Artwork &amp; Checkout</div></div>
+    <div class="cm-row"><div class="cm-label">Role</div><div class="cm-val">Product Design: Home, Shop, Artwork, Checkout &amp; NFC landing</div></div>
     <div class="cm-row"><div class="cm-label">Platform</div><div class="cm-val">fancymonas.io</div></div>
   </div>
 </div>
@@ -469,7 +546,7 @@ html body .back-nav .back-nav-title,html body .back-nav .back-nav-right,html bod
       <div class="stat-item"><div class="stat-val">1942</div><div class="stat-lbl">Unique works in the collection</div></div>
       <div class="stat-item"><div class="stat-val">1</div><div class="stat-lbl">Artist: Edgardo Giménez</div></div>
       <div class="stat-item"><div class="stat-val">2</div><div class="stat-lbl">Formats: NFT + Fine Art Print</div></div>
-      <div class="stat-item"><div class="stat-val">4</div><div class="stat-lbl">Surfaces designed: Home, Shop, Artwork, Checkout</div></div>
+      <div class="stat-item"><div class="stat-val">5</div><div class="stat-lbl">Surfaces designed: Home, Shop, Artwork, Checkout, NFC landing</div></div>
     </div>
     <div class="accent-card">
       <div class="ac-lbl">The artist behind the collection</div>
@@ -567,6 +644,45 @@ html body .back-nav .back-nav-title,html body .back-nav .back-nav-right,html bod
   <p class="ov-body" style="max-width:620px;">A familiar e-commerce flow: cart, details, review, confirmation. The more works you take, the lower the price of each one.</p>
   <dl class="fm-price"><div><dt>1 to 3 works</dt><dd>2500 USD</dd></div><div><dt>4 to 7 works</dt><dd>2200 USD</dd></div><div><dt>8 or more</dt><dd>2000 USD</dd></div></dl>
   <div class="fm-row"><figure><div class="ph " ><div class="sc"><img src="fancymonas-images/m-cart.webp" alt="My purchase sheet with price and fine art print"></div></div><figcaption><b>My purchase</b>Price, volume discounts and what each work includes.</figcaption></figure><figure><div class="ph " ><div class="sc"><img src="fancymonas-images/m-form.webp" alt="Contact and shipping form"></div></div><figcaption><b>Your details</b>Contact, shipping type and billing, with progress on top.</figcaption></figure><figure><div class="ph " ><div class="sc"><img src="fancymonas-images/m-summary.webp" alt="Order summary with sample data"></div></div><figcaption><b>Review</b>Everything editable before paying. Sample data.</figcaption></figure><figure><div class="ph " ><div class="sc"><img src="fancymonas-images/m-success.webp" alt="Purchase confirmation"></div></div><figcaption><b>Done</b>What happens next, and when.</figcaption></figure></div>
+</div>
+
+<!-- ══════════ DESKTOP ══════════ -->
+<div class="fd-home">
+  <div class="fd-pin">
+    <div class="fd-head">
+      <div><div class="eyebrow">🌈 Desktop experience</div><h2>Same shop,<br>gallery size.</h2></div>
+      <p>With more room, the work takes the whole first screen. Then the headline, the framed piece with its details, and the artist.</p>
+    </div>
+    <div class="bw"><div class="bw-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="bw-v"><img src="fancymonas-images/d-home.webp" alt="Fancy Monas desktop home, full length" width="1600" height="4551" loading="lazy" decoding="async"></div></div>
+  </div>
+</div>
+<div class="section fd-more">
+  <div class="fd-grid">
+    <figure><div class="bw"><div class="bw-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="bw-v fd-cyc" id="fd-headline"><img class="on" src="fancymonas-images/d-head-pink.webp" alt="Home headline with the number of works in pink" width="1400" height="990" loading="lazy" decoding="async"><img src="fancymonas-images/d-head-teal.webp" alt="" width="1400" height="990" loading="lazy" decoding="async"><img src="fancymonas-images/d-head-yellow.webp" alt="" width="1400" height="990" loading="lazy" decoding="async"></div></div><figcaption><b>A headline that plays along</b>Each part of the sentence takes a colour of the collection as you hover it.</figcaption></figure>
+    <figure><div class="bw"><div class="bw-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="bw-v fd-cyc" id="fd-shop"><img class="on" src="fancymonas-images/d-shop3.webp" alt="Desktop shop with three works per row" width="1400" height="996" loading="lazy" decoding="async"><img src="fancymonas-images/d-shop5.webp" alt="Desktop shop with five works per row" width="1400" height="996" loading="lazy" decoding="async"></div></div><figcaption><b>Three per row, or five</b>The same choice as on mobile, plus seven filters, one per trait. From the grid you can add a work to the cart without opening it.<div class="fm-seg fd-seg" role="group" aria-label="Works per row on desktop"><button type="button" class="on">3 per row</button><button type="button">5 per row</button></div></figcaption></figure>
+    <figure><div class="bw"><div class="bw-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="bw-v fd-pan"><img src="fancymonas-images/d-artwork.webp" alt="Desktop artwork page with price, traits and historical references" width="1400" height="1989" loading="lazy" decoding="async"></div></div><figcaption><b>One work, up close</b>Price, traits and certificate next to the piece. You can also see it in a room or place it in yours with AR.</figcaption></figure>
+    <figure><div class="bw"><div class="bw-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="bw-v"><img src="fancymonas-images/d-cart.webp" alt="Cart open as a side panel over the shop" width="1400" height="996" loading="lazy" decoding="async"></div></div><figcaption><b>The cart stays in the shop</b>It opens on the side, so you can check the total and keep choosing.</figcaption></figure>
+  </div>
+</div>
+
+<!-- ══════════ NFC LANDING ══════════ -->
+<div class="nfc" data-step="0">
+  <div class="nfc-pin">
+    <div class="nfc-copy">
+      <div class="nfc-top"><div class="eyebrow">⭐ After the purchase · NFC landing</div><h2>Then the piece<br>on your wall<br><span>says hola.</span></h2></div>
+      <ol class="nfc-steps">
+        <li class="on"><button type="button"><b>Scan the frame</b><span><em>Every physical work carries its own code in the corner, next to its number.</em></span></button></li>
+        <li><button type="button"><b>Hola</b><span><em>The landing opens with a greeting. The site goes from white to black: this content is exclusive to your work.</em></span></button></li>
+        <li><button type="button"><b>This is your Fancy Mona</b><span><em>Your number, your work, ready to download or see in AR, and the traits the algorithm combined to make it.</em></span></button></li>
+        <li><button type="button"><b>Go deeper</b><span><em>A full screen menu leads to the work, its certificate, the project, the artist and the news.</em></span></button></li>
+        <li><button type="button"><b>Proof that it's yours</b><span><em>Contract, token and owner wallet in one place, with FAQs that explain each term in plain words.</em></span></button></li>
+      </ol>
+    </div>
+    <div class="nfc-stage">
+      <div class="nfc-frame"><img src="fancymonas-images/nfc-frame.webp" alt="Framed Fancy Mona with the signature of the artist and a QR code in the corner" width="1046" height="1062" loading="lazy" decoding="async"><span class="nfc-tag" aria-hidden="true"></span></div>
+      <div class="ph"><div class="sc"><img class="mid" src="fancymonas-images/nfc-hola.webp" alt="NFC landing: Hola" width="786" height="1346" loading="lazy" decoding="async"><img src="fancymonas-images/nfc-mona.webp" alt="NFC landing: This is your Fancy Mona, with technical sheet and traits" width="786" height="2910" loading="lazy" decoding="async"><img src="fancymonas-images/nfc-menu.webp" alt="NFC landing menu: work, certificate, project, artist, news" width="786" height="1346" loading="lazy" decoding="async"><img src="fancymonas-images/nfc-cert.webp" alt="NFC landing: certificate with contract, token ID, blockchain and FAQs" width="786" height="1974" loading="lazy" decoding="async"></div></div>
+    </div>
+  </div>
 </div>
 
 <!-- ══════════════════════════════════════════
@@ -858,11 +974,59 @@ body.dark-mode #portfolio-dock .icon-sun{display:inline;}
     sides.forEach(function(el){el.style.setProperty('--float',(-Math.min(scrollY,600)*.08)+'px');});
   }
   addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);addEventListener('load',paint);paint();
-  var d=document.querySelector('.dens'),btns=document.querySelectorAll('.fm-seg button'),imgs=d.querySelectorAll('img'),i=0,timer;
+  var d=document.querySelector('.dens'),btns=document.querySelectorAll('.fm-seg:not(.fd-seg) button'),imgs=d.querySelectorAll('img'),i=0,timer;
   function show(n){i=n;imgs.forEach(function(e,k){e.classList.toggle('on',k===n);});btns.forEach(function(e,k){e.classList.toggle('on',k===n);e.setAttribute('aria-pressed',k===n);});}
   btns.forEach(function(b,k){b.addEventListener('click',function(){clearInterval(timer);show(k);});});
   show(0);
   if(!still) timer=setInterval(function(){show((i+1)%3);},2200);
+})();
+</script>
+<script id="fm-desktop-nfc-js">
+(function(){
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function clamp(v){return Math.max(0,Math.min(1,v));}
+  function wide(){return innerWidth>900;}
+  /* image sets that take turns; they only run while visible */
+  function cycle(box,ms,btns){
+    var imgs=box.querySelectorAll('img'),i=0,t,held=false;
+    function show(n){i=n;imgs.forEach(function(e,k){e.classList.toggle('on',k===n);});btns.forEach(function(e,k){e.classList.toggle('on',k===n);e.setAttribute('aria-pressed',k===n);});}
+    btns.forEach(function(b,k){b.addEventListener('click',function(){held=true;clearInterval(t);show(k);});});
+    show(0);
+    if(!still) new IntersectionObserver(function(e){clearInterval(t);if(e[0].isIntersecting&&!held)t=setInterval(function(){show((i+1)%imgs.length);},ms);}).observe(box);
+  }
+  cycle(document.getElementById('fd-headline'),1600,[]);
+  cycle(document.getElementById('fd-shop'),2600,[].slice.call(document.querySelectorAll('.fd-seg button')));
+  /* NFC steps: scroll moves them on desktop; on mobile they take turns, and tapping always works */
+  var nfc=document.querySelector('.nfc'),items=[].slice.call(nfc.querySelectorAll('.nfc-steps li')),shots=nfc.querySelectorAll('.sc img'),sc=nfc.querySelector('.sc'),step=-1,timer,held=false;
+  function pan(img,p,ms){img.style.transition='opacity .45s ease'+(ms?',transform '+ms+'ms cubic-bezier(.45,0,.3,1) .7s':'');img.style.transform='translateY('+(-p*Math.max(0,img.offsetHeight-sc.clientHeight))+'px)';}
+  function go(n){
+    if(n===step) return; step=n; nfc.setAttribute('data-step',n);
+    items.forEach(function(e,k){e.classList.toggle('on',k===n);e.firstElementChild.setAttribute('aria-current',k===n?'step':'false');});
+    shots.forEach(function(e,k){e.classList.toggle('on',k===n-1);if(!wide()){pan(e,0,0);}});
+    if(!wide()&&!still&&(n===2||n===4)){void sc.offsetWidth;pan(shots[n-1],1,2600);}
+  }
+  items.forEach(function(li,k){li.firstElementChild.addEventListener('click',function(){
+    if(wide()){var r=nfc.getBoundingClientRect();scrollTo({top:scrollY+r.top+(k+.3)/5*(r.height-innerHeight),behavior:still?'auto':'smooth'});}
+    else{held=true;clearInterval(timer);go(k);}
+  });});
+  go(0);
+  if(!still) new IntersectionObserver(function(e){clearInterval(timer);if(e[0].isIntersecting&&!held&&!wide())timer=setInterval(function(){go((step+1)%5);},4000);},{threshold:.4}).observe(nfc.querySelector('.nfc-stage'));
+  /* long screens follow the scroll */
+  var home=document.querySelector('.fd-home'),hv=home.querySelector('.bw-v'),hi=hv.firstElementChild,pv=document.querySelector('.fd-pan'),pi=pv.firstElementChild;
+  function paint(){
+    var vh=innerHeight,r,p,b;
+    if(wide()){
+      r=nfc.getBoundingClientRect();p=clamp(-r.top/(r.height-vh))*5;go(Math.min(4,Math.floor(p)));
+      [2,4].forEach(function(n){pan(shots[n-1],still?0:clamp((p-n-.25)/.65),0);});
+    }
+    if(still) return;
+    if(wide()){r=home.getBoundingClientRect();p=clamp((-r.top/(r.height-vh)-.04)/.92);}
+    else{b=hv.getBoundingClientRect();p=clamp((vh*.6-b.top)/(vh*.8));}
+    hi.style.transform='translateY('+(-p*Math.max(0,hi.offsetHeight-hv.clientHeight))+'px)';
+    b=pv.getBoundingClientRect();p=clamp((vh*.55-b.top)/(vh*.65));
+    pi.style.transform='translateY('+(-p*Math.max(0,pi.offsetHeight-pv.clientHeight))+'px)';
+  }
+  addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);addEventListener('load',paint);paint();
 })();
 </script>
 </body>

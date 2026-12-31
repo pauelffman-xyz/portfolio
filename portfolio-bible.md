@@ -1,6 +1,8 @@
 # Paula Elffman — Portfolio OS · Design Bible
 
-*Última actualización: 31 de diciembre de 2026. **Home: card de fancy monas animada.** La card muestra el shop que se acerca de muchas obras a una, el corazón que se enciende y esa misma mona en "Mi compra", con las pantallas reales. Pendiente de aprobación de Paula. Ver "Home: card de fancy monas animada (31 de diciembre de 2026)" al final.*
+*Última actualización: 31 de diciembre de 2026. **Case fancy monas: desktop y landing NFC.** `fancymonas-case.html` suma la versión desktop y una sección en negro con la landing que se abre al escanear el código de cada obra. Pendiente de aprobación de Paula. Ver "Case fancy monas: desktop y landing NFC (31 de diciembre de 2026)" al final.*
+
+*Última actualización previa: 31 de diciembre de 2026. **Home: card de fancy monas animada.** La card muestra el shop que se acerca de muchas obras a una, el corazón que se enciende y esa misma mona en "Mi compra", con las pantallas reales. Además pasa a abrir su fila, antes de los dos casos de thefork. Aprobada por Paula. Ver "Home: card de fancy monas animada (31 de diciembre de 2026)" al final.*
 
 *Última actualización previa: 31 de diciembre de 2026. **Home: card de hotaru animada y más arriba.** La card usa la animación de escaneo del case, en CSS, y pasa al lugar de smartpass (sexta en More work); smartpass baja al lugar que tenía hotaru. Pendiente de aprobación de Paula. Ver "Home: card de hotaru animada (31 de diciembre de 2026)" al final.*
 
@@ -3842,7 +3844,7 @@ En Experience decía incubadora "La Nube". Es **La Nave Madrid** (programa de ac
 
 ### Orden de More work
 
-vendor tool, sukupay home, hugo, monchis home experience, monchis drivers, **hotaru**, thefork onboarding, thefork reviews, fancy monas, memorable, foody, **smartpass**, everyone. Siguen siendo 13.
+vendor tool, sukupay home, hugo, monchis home experience, monchis drivers, **hotaru**, **fancy monas**, thefork onboarding, thefork reviews, memorable, foody, **smartpass**, everyone. Siguen siendo 13.
 
 ### Cover `.wc-cover--hotaru`
 
@@ -3864,21 +3866,20 @@ La cadena publicada no coincide con el orden de la home (ya venía de antes). Pa
 | `hugo-case.html` | smartpass | monchis home experience |
 | `monchis-case.html` | vendor tool | monchis drivers |
 | `monchis-drivers-case.html` | fancy monas | hotaru |
-| `hotaru-case.html` | everyone | thefork onboarding |
+| `hotaru-case.html` | everyone | fancy monas |
 | `thefork-shortlist-case.html` | memorable | thefork reviews |
-| `thefork-reviews-case.html` | hotaru | fancy monas |
-| `fancymonas-case.html` | thefork onboarding | memorable |
+| `thefork-reviews-case.html` | hotaru | memorable |
 | `foody-case.html` | thefork reviews | smartpass |
 | `smartpass-case.html` | monchis drivers | everyone |
 | `everyone-case.html` | muv | belo |
 
-`memorable-case.html` (lleva a foody) ya está bien.
+`memorable-case.html` (lleva a foody) y `fancymonas-case.html` (lleva a thefork onboarding) ya están bien.
 
 ---
 
 ## Home: card de fancy monas animada (31 de diciembre de 2026)
 
-*🟡 Aplicado en `index.html`. Falta que Paula lo revise y lo publique.*
+*✅ Aplicado en `index.html` y aprobado por Paula*
 
 **Pedido:** mejorar el cover de la card, que no le gustaba (`assets/fancymonas.jpg`, un teléfono oscuro e inclinado). El archivo queda en `assets/`.
 
@@ -3886,10 +3887,41 @@ La cadena publicada no coincide con el orden de la home (ya venía de antes). Pa
 
 - **Idea:** "From 1942 works to the one that's yours", la frase del case, contada sin texto.
 - **Loop de 9 s, solo CSS:** (1) el shop con tres obras por fila; (2) la grilla se acerca hasta la mona violeta; (3) se enciende el corazón; (4) los teléfonos se corren y sube "Mi compra" con esa misma mona. Vuelve al inicio.
-- **Composición:** tres teléfonos (home, shop, compra) sobre el degradé celeste, rosa y amarillo del hero del case. No lleva texto, para no repetir la composición de hotaru, que queda justo arriba en desktop.
+- **Composición:** tres teléfonos (home, shop, compra) sobre el degradé celeste, rosa y amarillo del hero del case. No lleva texto, para no repetir la composición de hotaru, que va justo antes en la grilla.
 - **Pantallas:** `fancymonas-images/m-home.webp`, `m-grid3.webp`, `m-grid2.webp` y `m-cart.webp`, las mismas del case. `m-grid2` solo se usa para mostrar nítida la obra ampliada.
 - **Ojo:** el zoom está calculado sobre la posición de la mona violeta en `m-grid3` y `m-grid2`. Si se cambian esas capturas, hay que recalcular `fm-zoom` y `.fm-one`.
 - **Escala:** container queries (`cqw`). **Colores fijos** en modo claro y oscuro.
 - **`prefers-reduced-motion`:** queda quieta en el shop con tres obras por fila.
-- Rubro, nombre, línea y orden no cambiaron.
+- **Orden:** séptima en More work, primera de su fila en desktop: fancy monas, thefork onboarding, thefork reviews (pedido de Paula).
+- Rubro, nombre y línea no cambiaron.
 - **Detalle de las capturas:** en el shop todas las obras dicen #100 (dato de muestra) y en la compra esa mona es la #113.
+
+---
+
+## Case fancy monas: desktop y landing NFC (31 de diciembre de 2026)
+
+*🟡 Aplicado en `fancymonas-case.html`. Falta que Paula lo revise y lo publique.*
+
+**Pedido:** sumar la versión desktop y, como última pieza, una sección en negro con la landing NFC.
+
+**Orden del case:** hero, overview, goal, mobile (01 a 05), **desktop**, **landing NFC**, video, learnings, cierre.
+
+### Desktop ("Same shop, gallery size.")
+
+- `.fd-home`: la home completa dentro de un navegador que se recorre con el scroll.
+- `.fd-grid`: cuatro piezas. El titular que cambia de color al pasar el mouse, el shop de 3 o 5 por fila con botones, la página de obra y el carrito lateral.
+
+### Landing NFC ("Then the piece on your wall says hola.")
+
+- `.nfc`: fondo `#0D0D0D`, el mismo de la landing. Empieza en la obra enmarcada, con el QR marcado, y sigue en el teléfono: Hola, This is your Fancy Mona, menú y certificado.
+- **Desktop:** los cinco pasos avanzan con el scroll. **Mobile:** avanzan solos y se pueden tocar.
+- **`prefers-reduced-motion`:** nada se mueve solo; los pasos se pueden tocar.
+
+### Imágenes nuevas (en `fancymonas-images/`)
+
+`d-home`, `d-head-pink`, `d-head-teal`, `d-head-yellow`, `d-shop3`, `d-shop5`, `d-artwork`, `d-cart`, `nfc-frame`, `nfc-hola`, `nfc-mona`, `nfc-menu`, `nfc-cert` (todas `.webp`).
+
+- **Datos personales:** el mail de Paula en la página de obra se cambió por "maria@...". El resumen de compra desktop no se usó porque muestra nombre, mail y dirección.
+- **Retoques:** en `d-artwork` se quitó un bloque vacío del diseño; en `nfc-cert`, un texto suelto que se veía detrás de una pregunta; en `nfc-frame`, las líneas de las etiquetas.
+- **No se usó** la página Proyecto: todavía tiene los textos "video 1440 x 1024" y "jitter.video".
+- **Datos del case:** "Surfaces designed" pasa de 4 a 5 y el rol suma "NFC landing".
